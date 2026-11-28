@@ -470,6 +470,74 @@ html[data-sinif="1"],html[data-sinif="2"]{--okuma:'Andika','Nunito',system-ui,sa
 html[data-sinif="1"] .satirlar,html[data-sinif="2"] .satirlar{font-weight:400; line-height:1.8}
 html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekmece,html[data-sinif="2"] .cekmece{font-weight:400}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ===== adim_kur.py: ortak etkinlik türleri ===== */
+.kart .emo{flex:1; min-height:0; display:grid; place-items:center; font-size:clamp(46px,11vh,104px); line-height:1}
+.kart.yazili span{font:700 clamp(17px,2.9vh,25px)/1.35 var(--okuma); text-align:center}
+.dy-tus button[data-c="0"]{color:var(--mavi-k)}
+.dy-tus button[data-c="1"]{color:#8a4b00}
+.okuma-pop .giris-soru{margin:0}
+/* yalnız yazılı kartlar ekranı doldurmasın */
+.kartlar:has(> .kart.yazili){grid-auto-rows:clamp(110px,26vh,200px); align-content:center}
+/* 8 istasyonlu ray: halkalar küçülür, etiketler halkaların altında kalmaz */
+.ray-yol.kalabalik .istasyon .tas{width:clamp(34px,5.6vh,60px); height:clamp(34px,5.6vh,60px)}
+.ray-yol.kalabalik .istasyon > span:last-child{margin-top:6px}
+@media (max-width:560px){
+  .kart .emo{font-size:44px} .kart.yazili span{font-size:15px}
+  /* iki düğmeli satırlar dar ekranda kesilmesin */
+  .dy{gap:6px; padding:6px 8px 6px 10px}
+  .dy .haklar{display:none}
+  .dy-tus{gap:4px}
+  .dy-tus button{min-width:52px; padding:2px 4px; flex-direction:column; gap:0; font-size:13px}
+  /* 4 olay kartı dar ekranda 2x2 dizilir */
+  .sira-yuvalar[style*="repeat(4"],.sira-kartlar[style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* "I think…" cümlesinin sabit başı */
+.kkart.sabit{border-color:var(--cizgi-k); background:#fff1c9; cursor:default}
+/* Tasarla: söz kuşu */
+.tasarla{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(10px,2vw,24px); align-items:center; align-content:center}
+.tas-onizleme{display:flex; flex-direction:column; align-items:center; gap:8px; padding:clamp(8px,1.6vh,16px); border-radius:22px; background:#fff7e3; border:3px dashed #f6d27a}
+.tas-kus{--kus:#e6dccb; width:min(100%,240px); height:auto; transition:transform 1s ease-in, opacity 1s}
+.tas-kus.uc{transform:translate(60px,-40px) rotate(-10deg) scale(.8); opacity:.2}
+.tas-yazi{margin:0; min-height:1.3em; font:800 clamp(17px,2.8vh,24px)/1.3 var(--okuma); color:var(--mavi-k); text-align:center}
+.tas-gruplar{display:flex; flex-direction:column; gap:clamp(8px,1.6vh,14px)}
+.tas-grup p{margin:0 0 6px; font:800 clamp(14px,2.1vh,17px) var(--baslik); color:var(--turuncu-k)}
+.tas-grup > div{display:flex; flex-wrap:wrap; gap:8px}
+.tas-grup .renk{width:clamp(36px,6vh,48px); height:clamp(36px,6vh,48px); border-radius:50%; background:var(--r); border:4px solid #fff; box-shadow:0 0 0 2px var(--cizgi-k); cursor:pointer}
+.tas-grup .secili{outline:4px solid var(--mavi-k); outline-offset:2px}
+.tas-grup .kkart.secili{background:#e6f0ff}
+.tasarla > .dugme{grid-column:1/-1; justify-self:center}
+.tasarla > .dugme:disabled{opacity:.45; cursor:not-allowed; transform:none}
+/* Konuş: sesli cevap */
+.konus{flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px,1.8vh,16px); text-align:center}
+.konus img{height:clamp(70px,15vh,130px); width:auto}
+.kayit-sure{font:800 clamp(18px,3vh,26px) var(--baslik); color:#d64545}
+.konus audio{width:min(100%,360px)}
+@media (max-width:560px){
+  .tasarla{grid-template-columns:1fr; gap:6px; align-content:start}
+  .tas-onizleme{flex-direction:row; justify-content:center; gap:10px; padding:6px 10px}
+  .tas-kus{width:84px} .tas-yazi{font-size:16px; text-align:left}
+  .tas-gruplar{gap:6px} .tas-grup p{margin-bottom:3px; font-size:13px}
+  .tas-grup > div{gap:5px} .tas-grup .kkart{font-size:14px; padding:3px 8px; box-shadow:0 2px 0 var(--cizgi-k)}
+  .tas-grup .renk{width:32px; height:32px; border-width:3px}
+  .etk:has(.tasarla) .mino{display:none}   /* yönerge soruda yazılı; küçük ekranda yer açılır */
+}
+/* kelime kartları küçük telefonda (360x640) Mino kutusunun altına inmesin; İngilizce kartlar daha uzun */
+@media (max-width:560px){
+  .kkart{padding:5px 9px; font-size:15px; border-width:2px; box-shadow:0 3px 0 var(--cizgi-k)}
+  .kkartlar,.cumle-yuvalar{gap:5px}
+  .cumle-yuvalar{min-height:44px; padding:6px 8px}
+}
+@media (max-width:560px) and (max-height:700px){
+  /* küçük telefonda giriş: üçüncü tahmin düğmesi ekranın altında kalmasın */
+  .giris-bilgi{display:none}
+  .giris-kart h2{font-size:20px}
+  .tahmin-buyuk button{padding:6px 10px; font-size:15px; min-height:0}
+  .tas-kus{width:60px} .tas-onizleme{padding:4px 8px}
+  .tasarla > .dugme{padding:7px 16px; font-size:15px}
+  .etk .soru{font-size:15px; padding:6px 10px}
+  .yaz-alan{gap:8px}
+}
 /*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
 </head>
 <body>

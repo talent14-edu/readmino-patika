@@ -948,7 +948,9 @@ const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.71,2.47,2.73,3.27,3.45,3.77,3.99,4.27,
             const temizle = t => { let o = '', d = 0; for (const c of t) { if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d = Math.max(0, d - 1); else if (!d) o += c; } return o.split(' ').filter(Boolean).join(' '); };
             const r = await asr(e.data.ses, { language: 'english', task: 'transcribe', chunk_length_s: 30 });
             let metin = temizle(r.text), yeniden = false;
-            if (metin.split(' ').filter(Boolean).length < (e.data.n || 0) * 0.3) {   // only tags or very few words: decode again in chunks
+            // English whisper-small on WebGPU sometimes stops a third of the way in and repeats ("A great. A great."):
+            // if fewer than 80 % of the expected words came back, decode again in short chunks and keep the longer result.
+            if (metin.split(' ').filter(Boolean).length < (e.data.n || 0) * 0.8) {
               const r2 = await asr(e.data.ses, { language: 'english', task: 'transcribe', chunk_length_s: 10, stride_length_s: 2 });
               const m2 = temizle(r2.text); yeniden = true;
               if (m2.split(' ').length > metin.split(' ').length) metin = m2;
@@ -1033,7 +1035,10 @@ const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.71,2.47,2.73,3.27,3.45,3.77,3.99,4.27,
 
     // --- Alignment: expected words vs. heard words (word-level Levenshtein) ---
     // English: apostrophes dropped ("Duru’s" / "Durus"), a stretched letter counts once ("Noooo" ~ "no")
-    const nrm = w => w.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1');
+    // Whisper spells the Turkish names its own way ("Daru", "summit"): those are not reading errors.
+    const ALIAS = { daru: 'duru', deru: 'duru', dooru: 'duru', duroo: 'duru', sumit: 'simit', derus: 'durus', darus: 'durus', summit: 'simit', semit: 'simit', simmit: 'simit', cement: 'simit', ozzan: 'ozan', meano: 'mino', meeno: 'mino', lalay: 'lale', laleh: 'lale', effay: 'efe', effe: 'efe' };
+    const nrm0 = w => w.toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1');
+    const nrm = w => { const x = nrm0(w); return ALIAS[x] || x; };
     function coz({ metin, ham, yeniden, ms, cihaz }) {
       D.cozum_ms = ms; D.cihaz = cihaz; D.duyulan = metin.trim(); D.ham_metin = ham; D.yeniden_cozuldu = !!yeniden;
       const b = BEKLENEN.map(nrm).filter(Boolean);

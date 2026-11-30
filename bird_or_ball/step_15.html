@@ -172,11 +172,6 @@ img{display:block; max-width:100%}
 .dinle-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--mavi-k)}
 .dinle-btn[aria-pressed="true"]{background:var(--mavi-a)}
 .dinle-btn[aria-pressed="true"] i{animation:nabiz 1s ease-in-out infinite}
-.dinle-kutu{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:6px}
-.hiz{display:inline-flex; padding:3px; gap:2px; border-radius:999px; background:var(--mavi-a); border:2px solid #cfe0fb}
-.hiz button{min-height:28px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--mavi-k); font:800 13px var(--baslik); letter-spacing:0; cursor:pointer}
-.hiz button:hover{background:#fff}
-.hiz button[aria-pressed="true"]{background:var(--mavi-k); color:#fff}
 @keyframes nabiz{50%{transform:scale(1.12)}}
 .ok-k{border-radius:6px; transition:background-color .12s, box-shadow .12s}
 .ok-k.su{background:#ffd76a; box-shadow:0 0 0 3px #ffd76a}
@@ -564,7 +559,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <span class="kademe" id="harfKademe" title="Letter spacing"><i></i><i></i><i></i><i></i><i></i></span>
         <button type="button" id="harfArttir" aria-label="More letter spacing"><span class="harf-ikon">←→</span></button>
       </div>
-      <div class="arac">
+      <div class="arac" style="display:none">
         <button type="button" class="ses-btn" id="sesBtn" aria-pressed="true" aria-label="Sound on/off">🔊</button>
       </div>
     </div>
@@ -600,7 +595,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">15.</span> The Yellow Crayon</h1>
-              <div class="dinle-kutu"><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
+              <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button>
             </div>
             <div class="satirlar" id="satirlar">
               <p>In art class, Duru gave Lale her crayon back.</p>
@@ -740,7 +735,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   const oku = k => { try { return localStorage.getItem('readmino_' + k); } catch (e) { return null; } };
 
   // ===== SES (Web Audio, dosyasız) =====
-  let ctx = null, sesAcik = oku('ses') !== '0';
+  let ctx = null, sesAcik = true;
   function ac() {
     if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
     if (ctx.state === 'suspended') ctx.resume();
@@ -774,13 +769,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   const satirBox = $('#satirlar');
   function sigdir() {
     if ($('#p-oku').hidden) return;
-    satirBox.style.removeProperty('--sigdir');
+    satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
     while (satirBox.scrollHeight > satirBox.clientHeight + 1 && px > 13) {
       px -= 1; satirBox.style.setProperty('--sigdir', px + 'px');
     }
   }
-  const yaziAyarla = d => { yazi = Math.max(-1, Math.min(3, yazi + d)); satirBox.style.setProperty('--yazi', yazi); sigdir(); cal('tik'); };
+  const yaziAyarla = d => { if (yazi === 0) [satirBox, $('#satirlarSen')].forEach(b => b && (b._taban = parseFloat(getComputedStyle(b).fontSize))); yazi = Math.max(-1, Math.min(3, yazi + d)); satirBox.style.setProperty('--yazi', yazi); sigdir(); cal('tik'); };
   $('#kucult').onclick = () => yaziAyarla(-1);
   $('#buyut').onclick = () => yaziAyarla(1);
   addEventListener('resize', sigdir);
@@ -858,12 +853,6 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       n.replaceWith(frag);
     });
     const ses = $('#okumaSes'), btn = $('#dinleBtn');
-    // Okuma hızı: Slow 0.5 / Normal 1 / Fast 1.25. Seçim tarayıcıda hatırlanır; vurgu currentTime'a bağlı, hıza uyar.
-    let hiz = 1; try { hiz = +localStorage.getItem('rmHiz') || 1; } catch (e) {}
-    if (![0.5, 1, 1.25].includes(hiz)) hiz = 1;
-    const hizUygula = () => { ses.defaultPlaybackRate = ses.playbackRate = hiz; ses.preservesPitch = true; $$('#hiz button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.hiz === hiz))); };
-    $$('#hiz button').forEach(b => b.onclick = () => { hiz = +b.dataset.hiz; try { localStorage.setItem('rmHiz', String(hiz)); } catch (e) {} hizUygula(); });
-    ses.addEventListener('loadedmetadata', hizUygula); hizUygula();
     if (OKUMA_ZAMAN && OKUMA_ZAMAN.length !== i + 1) console.warn('Okuma zamanı kelime sayısını tutmuyor', OKUMA_ZAMAN.length, i + 1);
     let su = -1, raf = 0;
     const isaretle = k => {

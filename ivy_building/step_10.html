@@ -613,7 +613,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <span class="kademe" id="harfKademe" title="Letter spacing"><i></i><i></i><i></i><i></i><i></i></span>
         <button type="button" id="harfArttir" aria-label="More letter spacing"><span class="harf-ikon">←→</span></button>
       </div>
-      <div class="arac">
+      <div class="arac" style="display:none">
         <button type="button" class="ses-btn" id="sesBtn" aria-pressed="true" aria-label="Sound on/off">🔊</button>
       </div>
     </div>
@@ -789,7 +789,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   const oku = k => { try { return localStorage.getItem('readmino_' + k); } catch (e) { return null; } };
 
   // ===== SES (Web Audio, dosyasız) =====
-  let ctx = null, sesAcik = oku('ses') !== '0';
+  let ctx = null, sesAcik = true;
   function ac() {
     if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ctx = new A(); }
     if (ctx.state === 'suspended') ctx.resume();
@@ -823,13 +823,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   const satirBox = $('#satirlar');
   function sigdir() {
     if ($('#p-oku').hidden) return;
-    satirBox.style.removeProperty('--sigdir');
+    satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
     while (satirBox.scrollHeight > satirBox.clientHeight + 1 && px > 13) {
       px -= 1; satirBox.style.setProperty('--sigdir', px + 'px');
     }
   }
-  const yaziAyarla = d => { yazi = Math.max(-1, Math.min(3, yazi + d)); satirBox.style.setProperty('--yazi', yazi); sigdir(); cal('tik'); };
+  const yaziAyarla = d => { if (yazi === 0) [satirBox, $('#satirlarSen')].forEach(b => b && (b._taban = parseFloat(getComputedStyle(b).fontSize))); yazi = Math.max(-1, Math.min(3, yazi + d)); satirBox.style.setProperty('--yazi', yazi); sigdir(); cal('tik'); };
   $('#kucult').onclick = () => yaziAyarla(-1);
   $('#buyut').onclick = () => yaziAyarla(1);
   addEventListener('resize', sigdir);

@@ -671,7 +671,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
                   <button type="button" data-v="zor"><i>😟</i>Very hard</button>
                 </div>
               </div>
-              <button type="button" class="dugme sari" id="dinlemeyeGec" hidden>Let’s play →</button>
+              <button type="button" class="dugme sari" id="dinlemeyeGec" hidden>Now listen to the page →</button>
             </div>
           </div>
         </div>
@@ -684,7 +684,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">1.</span> The Green Building</h1>
-              <div class="dinle-kutu" hidden><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
+              <div class="dinle-kutu"><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
             </div>
             <div class="satirlar" id="satirlar">
               <p>The building where Elif lived had a real name, but nobody used it.</p>
@@ -696,7 +696,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
               <p>For Elif, the ivy was a living friend.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
-            <audio id="okumaSes" src="" preload="none"></audio>
+            <audio id="okumaSes" src="ses/s01.mp3" preload="auto"></audio>
             <button type="button" class="dugme turuncu" id="okudum">I read it, let’s play →</button>
           </div>
         </div>
@@ -754,6 +754,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         </svg>
         <button type="button" class="istasyon" data-git="giris"><span class="tas"><img src="img/step01/ikon01_1.webp" alt=""></span><span>Get ready</span></button>
         <button type="button" class="istasyon" data-git="senoku" disabled><span class="tas"><img src="img/step01/ikon01_8.webp" alt=""></span><span>You read</span></button>
+        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step01/ikon01_2.webp" alt=""></span><span>Listen</span></button>
         <button type="button" class="istasyon" data-git="e1" disabled><span class="tas"><img src="img/step01/ikon01_4.webp" alt=""></span><span>Why</span></button>
         <button type="button" class="istasyon" data-git="e2" disabled><span class="tas"><img src="img/step01/ikon01_5.webp" alt=""></span><span>What does it mean</span></button>
         <button type="button" class="istasyon" data-git="sonuc" disabled><span class="tas"><img src="img/step01/ikon01_3.webp" alt=""></span><span>Finish</span></button>
@@ -768,14 +769,14 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         <h2>I am listening to your reading…</h2>
         <p class="soz" id="soz"></p>
         <div class="noktalar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <button type="button" class="kucuk-link" id="popAtla" hidden>Go on. I will show your result later.</button>
+        <button type="button" class="kucuk-link" id="popAtla" hidden>Go to listening. I will show your result later.</button>
       </div>
       <div id="popSonuc" hidden>
         <h2>Your reading is ready!</h2>
         <div class="yildizlar" id="yildiz" aria-hidden="true"></div>
         <p class="pop-yazi" id="popYazi"></p>
         <div class="bak" id="popBak"></div>
-        <button type="button" class="dugme turuncu" id="popDinle">Let’s play →</button>
+        <button type="button" class="dugme turuncu" id="popDinle">Now listen to the page →</button>
       </div>
     </section>
   </div>
@@ -787,7 +788,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
   const SATIRLAR = ["The building where Elif lived had a real name, but nobody used it.", "Everyone called it the Ivy Building.", "Thick green ivy covered the whole front of the building.", "When the wind blew, thousands of leaves moved together.", "Then the building looked like it was taking a deep breath.", "Sparrows made nests in the ivy.", "For Elif, the ivy was a living friend."];
   const R = 'img/step01/';
-  const CONFIG = {"durak": null, "giris_kodlar": ["A2.R1", "KB2.6", "OB4", "OB1", "KB2.12", "KB2.16"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Why?", "mino": "Look at the beginning of the page!", "sorular": [{"soru": "<b>Why</b> did everyone call it the Ivy Building?", "dogru": 0, "kartlar": [{"ad": "Green ivy covered the whole front"}, {"ad": "The owner’s name was Ivy"}, {"ad": "People sold ivy in the garden"}], "ipucu": "Look at the third sentence.", "iyi": "Yes! Ivy covered the whole front of the building."}], "kodlar": ["A2.R4", "KB2.6", "KB2.14"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "What does it mean?", "mino": "Read the sentence again!", "sorular": [{"soru": "“Then the building looked like it was taking a deep breath.” Why did it look like that?", "dogru": 0, "kartlar": [{"ad": "Thousands of leaves moved together in the wind"}, {"ad": "The building really breathed"}, {"ad": "The building was falling down"}], "ipucu": "What happened to the leaves when the wind blew?", "iyi": "Yes! The leaves moved together like a breath."}], "kodlar": ["A2.W1", "KB2.12", "SDB2.1"], "uygulama": "U7"}], "oku": false, "soguk": true};
+  const CONFIG = {"durak": null, "giris_kodlar": ["A2.R1", "KB2.6", "OB4", "OB1", "KB2.12", "KB2.16"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Why?", "mino": "Look at the beginning of the page!", "sorular": [{"soru": "<b>Why</b> did everyone call it the Ivy Building?", "dogru": 0, "kartlar": [{"ad": "Green ivy covered the whole front"}, {"ad": "The owner’s name was Ivy"}, {"ad": "People sold ivy in the garden"}], "ipucu": "Look at the third sentence.", "iyi": "Yes! Ivy covered the whole front of the building."}], "kodlar": ["A2.R4", "KB2.6", "KB2.14"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "What does it mean?", "mino": "Read the sentence again!", "sorular": [{"soru": "“Then the building looked like it was taking a deep breath.” Why did it look like that?", "dogru": 0, "kartlar": [{"ad": "Thousands of leaves moved together in the wind"}, {"ad": "The building really breathed"}, {"ad": "The building was falling down"}], "ipucu": "What happened to the leaves when the wind blew?", "iyi": "Yes! The leaves moved together like a breath."}], "kodlar": ["A2.W1", "KB2.12", "SDB2.1"], "uygulama": "U7"}], "oku": true, "soguk": true};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -890,7 +891,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/null/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.5,0.9,1.94,2.26,2.58,2.9,3.14,3.44,3.72,3.78,4.02,4.32,4.66,4.96,5.28,6.06,6.42,6.8,7.12,7.42,7.76,9.1,9.38,9.72,10.06,10.3,10.6,10.9,11.06,11.22,11.34,12.08,12.2,12.36,12.52,13.42,13.62,13.92,14.16,14.56,15.64,15.9,16.1,16.34,16.6,16.94,17.1,17.3,17.62,17.8,18.06,19.02,19.4,19.66,20.06,20.24,20.44,21.2,21.4,22.2,22.46,22.8,23.02,23.2,23.44]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];

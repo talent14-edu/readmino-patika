@@ -649,7 +649,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">2.</span> Leaves Turning Yellow Too Early</h1>
-              <div class="dinle-kutu" hidden><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
+              <div class="dinle-kutu"><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
             </div>
             <div class="satirlar" id="satirlar">
               <p>It was the end of May.</p>
@@ -672,7 +672,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
               <p>She did not tell anyone.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
-            <audio id="okumaSes" src="" preload="none"></audio>
+            <audio id="okumaSes" src="ses/adim02.mp3" preload="auto"></audio>
             <button type="button" class="dugme turuncu" id="okudum">I read it, let’s play →</button>
           </div>
         </div>
@@ -894,7 +894,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/null/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.65,0.97,1.37,1.71,2.81,2.99,3.19,3.35,3.47,3.65,3.99,4.69,5.05,5.35,5.75,6.19,6.31,6.53,6.77,6.93,7.19,8.29,8.49,9.47,9.49,9.83,10.01,10.23,10.51,10.69,10.89,11.83,12.07,12.33,12.55,12.67,12.83,12.99,13.21,14.21,14.49,14.67,14.85,15.03,15.33,16.31,16.49,16.67,16.91,17.09,17.25,18.15,18.37,18.67,18.89,19.15,19.63,19.93,20.19,20.51,20.87,22.03,22.27,22.57,22.91,23.51,23.71,24.55,24.77,24.97,26.26,26.36,26.8,28.24,28.36,28.54,28.94,29.04,29.26,29.56,29.98,30.16,30.32,31.14,31.38,31.58,31.82,32.04,32.52,32.8,33.26,33.48,33.72,33.86,34.24,34.8,35.24,36.1,36.84,37.0,37.3,37.62,37.8,38.12,38.36,39.3,39.46,39.72,40.58,40.84,41.2,41.48,41.94,42.84,43.14,43.42,43.7,43.86,44.0,44.26,44.74,44.98,46.0,46.3,46.56,46.82,47.08,47.68,47.88,49.04,49.34,49.62,50.22,50.42,50.56,50.84,51.46,51.68,51.86,52.02,52.24]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];

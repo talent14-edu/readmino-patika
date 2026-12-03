@@ -585,6 +585,19 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 .hiz button{min-height:28px; padding:0 11px; border:0; border-radius:999px; background:transparent; color:var(--mavi-k); font:800 13px var(--baslik); letter-spacing:0; cursor:pointer}
 .hiz button:hover{background:#fff}
 .hiz button[aria-pressed="true"]{background:var(--mavi-k); color:#fff}
+/* At 360 px the title + Listen + pill did not fit one row: Listen and Fast slid under the step rail and
+   the test could not click Listen (step 5, 2026-12-03; live Ivy has the same). Title on its own row, controls below. */
+@media (max-width:560px){
+  .baslik-satir{flex-wrap:wrap; row-gap:6px}
+  .baslik-satir .bolum-baslik{flex:1 1 100%}
+  .dinle-kutu{flex-direction:row; align-items:center; gap:6px}
+  .dinle-btn{padding:0 12px 0 5px}
+  .hiz button{padding:0 7px; font-size:12px}
+  /* "I think…" builder with ~10 English phrase cards: the cards pushed Check under the Mino hint
+     (step 19). The area scrolls in its own box and Clear/Check stay pinned at its bottom. */
+  .yaz-alan{overflow-y:auto; overscroll-behavior:contain; justify-content:flex-start}
+  .yaz-tus{position:sticky; bottom:0; z-index:2; padding:4px 6px; border-radius:14px; background:rgba(255,253,248,.94)}
+}
 /* English event cards are longer than the Turkish ones: at 360x640 the filled slots
    covered the Check button (steps 5 and 13). Smaller type + the area scrolls in its own box. */
 @media (max-width:560px){
@@ -592,7 +605,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .sira-yuva{padding:18px 4px 3px; font-size:12px; line-height:1.15}
   .sira-kart{padding:3px 4px; font-size:12px; line-height:1.15}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 10: Mrs. Nebahat’s Story">
@@ -822,6 +850,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -952,7 +981,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
         ses.play().then(() => { durum(true, 'Pause'); cancelAnimationFrame(raf); dongu(); }).catch(() => durum(false, 'Listen'));
       } else { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Continue'); }
     };
-    ses.addEventListener('ended', () => { DINLEME.tamamlama++; cancelAnimationFrame(raf); isaretle(-1); durum(false, 'Listen again'); });
+    ses.addEventListener('ended', () => { DINLEME.tamamlama++; cancelAnimationFrame(raf); isaretle(-1); durum(false, 'Listen again'); if (CONFIG.durak && !durakGecti) { durakGecti = true; isaretle(CONFIG.durak.i); durakAc(() => {}); } });
     window.__okumaDur = () => { if (!ses.paused) { ses.pause(); cancelAnimationFrame(raf); durum(false, 'Continue'); } };
   })();
 
@@ -1288,5 +1317,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

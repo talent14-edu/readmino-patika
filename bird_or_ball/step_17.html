@@ -541,7 +541,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .etk .soru{font-size:15px; padding:6px 10px}
   .yaz-alan{gap:8px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 17: The Golden Bird">
@@ -574,7 +589,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <!-- GİRİŞ / HAZIRLIK (soru değil, puan yok) -->
       <section class="panel" id="p-giris">
         <div class="giris-sahne">
-          <img class="giris-bg" src="img/s17.webp" alt="A golden paper bird flies out of the window, Mino looks out of the book and smiles">
+          <img class="giris-bg" src="img/s17.webp" alt="A golden paper bird flies out of the window, Mino looks out of the page and winks">
           <div class="giris-kart">
             <span class="hazirlik-rozet">🎒 Get ready · Before you read</span>
             <h2>Title: The Golden Bird</h2>
@@ -594,7 +609,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
       <!-- OKU (anlatıcı + kelime takibi) -->
       <section class="panel" id="p-oku" hidden>
         <div class="oku-izgara">
-          <div class="oku-resim"><img src="img/s17.webp" alt="A golden paper bird flies out of the window, Mino looks out of the book and smiles"></div>
+          <div class="oku-resim"><img src="img/s17.webp" alt="A golden paper bird flies out of the window, Mino looks out of the page and winks"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">17.</span> The Golden Bird</h1>
@@ -602,9 +617,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             </div>
             <div class="satirlar" id="satirlar">
               <p>The big ball opened more and more.</p>
-              <p>A <span class="kelime" tabindex="0" data-kelime="golden" data-anlam="The color of gold. Shiny yellow.">golden</span> bird came out of it.</p>
-              <p>It flew up high. Then it flew out of the window.</p>
-              <p>Mino looked out of the book and smiled.</p>
+              <p>A big <span class="kelime" tabindex="0" data-kelime="golden" data-anlam="The colour of gold. Shiny yellow.">golden</span> bird came out of it.</p>
+              <p>It flew up high, then out of the window.</p>
+              <p>Mino looked out of the page and winked.</p>
               <p>“Words fly, but you choose where they go,” he said.</p>
               <p>Duru held the book close and smiled.</p>
             </div>
@@ -651,7 +666,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             <div class="etk-sag"><span class="haklar" id="e3Hak" title="Drops for this question"></span><button type="button" class="kucuk-btn metne-bak">📖 Look at the text</button></div>
           </div>
           <div class="cekmece" hidden></div>
-          <p class="soru">Your turn! Design your own word bird: choose a color and the words.</p>
+          <p class="soru">Your turn! Design your own word bird: choose a colour and the words.</p>
           <div class="tasarla">
             <div class="tas-onizleme">
               <svg class="tas-kus" id="e3Kus" viewBox="0 0 120 90" aria-hidden="true">
@@ -666,7 +681,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             <div class="tas-gruplar" id="e3Gruplar"></div>
             <button type="button" class="dugme turuncu" id="e3Kontrol" disabled>Let my bird fly ✓</button>
           </div>
-          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Choose a color and the words. Your bird is getting ready!</p></div>
+          <div class="mino" id="e3Mino"><img src="img/mino_selam.webp" alt="Mino"><p>Choose a colour and the words. Your bird is getting ready!</p></div>
         </div>
       </section>
 
@@ -739,9 +754,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 17;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["The big ball opened more and more.", "A golden bird came out of it.", "It flew up high. Then it flew out of the window.", "Mino looked out of the book and smiled.", "“Words fly, but you choose where they go,” he said.", "Duru held the book close and smiled."];
+  const SATIRLAR = ["The big ball opened more and more.", "A big golden bird came out of it.", "It flew up high, then out of the window.", "Mino looked out of the page and winked.", "“Words fly, but you choose where they go,” he said.", "Duru held the book close and smiled."];
   const R = 'img/step17/';
-  const CONFIG = {"durak": {"i": 27, "soru": "The golden bird flew out of the window. What will Mino say?", "secenekler": [["💬", "Something kind"], ["😠", "Something angry"], ["🙈", "He will hide"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Mino’s words", "mino": "Think about Mino’s words!", "sorular": [{"soru": "“Words fly, but you choose where they go.” What did Mino mean?", "dogru": 0, "kartlar": [{"ad": "We choose the words we say"}, {"ad": "Birds fly where they want"}, {"ad": "Words always get lost"}], "ipucu": "Kind words become birds, rude words become balls. Who chooses?", "iyi": "Yes! We choose our words."}], "kodlar": ["A1.R6", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "What happened?", "mino": "Look at the second sentence!", "sorular": [{"soru": "What came out of the biggest ball?", "dogru": 0, "kartlar": [{"ad": "A golden bird"}, {"ad": "A small gray ball"}, {"ad": "A pink bird"}], "ipucu": "Look at the second sentence: A golden…", "iyi": "Yes! The biggest sorry became the biggest bird."}], "kodlar": ["A1.R5", "KB1"], "uygulama": "U10"}, {"id": "e3", "tip": "tasarla", "ad": "Design your bird!", "soru": "Your turn! Design your own word bird: choose a color and the words.", "mino": "Choose a color and the words. Your bird is getting ready!", "gruplar": [{"ad": "Color", "tip": "renk", "secenekler": [["#f5c518", "Golden"], ["#ff8fb1", "Pink"], ["#7cc4ff", "Sky blue"], ["#7ed6a0", "Green"]]}, {"ad": "Words", "tip": "yazi", "secenekler": [["", "Thank you."], ["", "I am sorry."], ["", "Good morning!"], ["", "Can you help me?"]]}], "gonder": "Let my bird fly ✓", "bitti": "What a beautiful bird! Your words flew away.", "kodlar": ["A1.S3", "KB1", "E1.2", "KB2.7", "E3.3", "D7"], "uygulama": "U12", "kanit": "uretim"}, {"id": "e4", "tip": "kelime", "ad": "I think…", "onek": ["I think", "Duru"], "soru": "Duru held the book close and smiled. What do you think? Finish the sentence.", "kartlar": ["now", "chooses", "kind words.", "rude words.", "shouts."], "cevap": ["now", "chooses", "kind words."], "ipuclari": {"rude words.": "Do balls or birds come from Duru’s mouth now?", "shouts.": "Did Duru shout on this page?"}, "ipucu": "What kind of words does Duru choose now?", "bitti": "Nice thinking! Duru learned to choose her words.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 26, "soru": "The golden bird flew out of the window. What will Mino say?", "secenekler": [["💬", "Something kind"], ["😠", "Something angry"], ["🙈", "He will hide"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Mino’s words", "mino": "Think about Mino’s words!", "sorular": [{"soru": "“Words fly, but you choose where they go.” What did Mino mean?", "dogru": 0, "kartlar": [{"ad": "We choose the words we say"}, {"ad": "Birds fly where they want"}, {"ad": "Words always get lost"}], "ipucu": "Kind words become birds, rude words become balls. Who chooses?", "iyi": "Yes! We choose our words."}], "kodlar": ["A1.R6", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "What happened?", "mino": "Look at the second sentence!", "sorular": [{"soru": "What came out of the biggest ball?", "dogru": 0, "kartlar": [{"ad": "A golden bird"}, {"ad": "A small grey ball"}, {"ad": "A pink bird"}], "ipucu": "Look at the second sentence: A big golden…", "iyi": "Yes! The biggest sorry became the biggest bird."}], "kodlar": ["A1.R5", "KB1"], "uygulama": "U10"}, {"id": "e3", "tip": "tasarla", "ad": "Design your bird!", "soru": "Your turn! Design your own word bird: choose a colour and the words.", "mino": "Choose a colour and the words. Your bird is getting ready!", "gruplar": [{"ad": "Colour", "tip": "renk", "secenekler": [["#f5c518", "Golden"], ["#ff8fb1", "Pink"], ["#7cc4ff", "Sky blue"], ["#7ed6a0", "Green"]]}, {"ad": "Words", "tip": "yazi", "secenekler": [["", "Thank you."], ["", "I am sorry."], ["", "Good morning!"], ["", "Can you help me?"]]}], "gonder": "Let my bird fly ✓", "bitti": "What a beautiful bird! Your words flew away.", "kodlar": ["A1.S3", "KB1", "E1.2", "KB2.7", "E3.3", "D7"], "uygulama": "U12", "kanit": "uretim"}, {"id": "e4", "tip": "kelime", "ad": "I think…", "onek": ["I think", "Duru"], "soru": "Duru held the book close and smiled. What do you think? Finish the sentence.", "kartlar": ["now", "chooses", "kind words.", "rude words.", "shouts."], "cevap": ["now", "chooses", "kind words."], "ipuclari": {"rude words.": "Do balls or birds come from Duru’s mouth now?", "shouts.": "Did Duru shout on this page?"}, "ipucu": "What kind of words does Duru choose now?", "bitti": "Nice thinking! Duru learned to choose her words.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -783,6 +798,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -844,7 +860,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.77,1.27,2.33,2.51,2.75,2.99,3.37,3.75,3.97,4.67,4.91,5.25,5.49,5.73,5.97,6.11,6.67,6.91,7.11,7.43,8.07,8.17,8.35,8.49,8.77,8.89,9.03,10.23,10.37,10.63,10.83,10.93,11.09,11.25,11.53,12.63,13.07,14.09,14.27,14.57,14.79,15.01,15.19,15.49,15.73,16.75,16.91,17.13,17.35,17.49,17.79,18.07]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.31,0.81,2.21,2.25,2.57,2.77,3.27,3.97,4.25,4.93,5.33,5.73,6.17,6.47,6.73,6.91,7.03,7.61,7.83,8.01,8.33,9.13,9.25,9.49,9.61,9.73,11.05,11.31,11.59,11.77,11.87,12.05,12.33,12.67,13.65,13.99,14.77,15.05,15.41,15.63,15.83,15.99,16.35,16.57,17.83,18.03,18.33,18.55,18.67,19.17,19.53]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1225,5 +1241,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

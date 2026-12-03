@@ -522,6 +522,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .tas-grup .renk{width:32px; height:32px; border-width:3px}
   .etk:has(.tasarla) .mino{display:none}   /* yönerge soruda yazılı; küçük ekranda yer açılır */
 }
+@media (max-width:560px) and (max-height:700px){
+  .tas-onizleme{display:none}   /* 360x640: the bird preview would push the send button below the fold (step 18 has three groups) */
+}
 /* kelime kartları küçük telefonda (360x640) Mino kutusunun altına inmesin; İngilizce kartlar daha uzun */
 @media (max-width:560px){
   .kkart{padding:5px 9px; font-size:15px; border-width:2px; box-shadow:0 3px 0 var(--cizgi-k)}
@@ -538,7 +541,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .etk .soru{font-size:15px; padding:6px 10px}
   .yaz-alan{gap:8px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 2: The Fox from the Page">
@@ -599,11 +617,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             </div>
             <div class="satirlar" id="satirlar">
               <p>That night, Duru opened the book in bed.</p>
-              <p>The pages were white, with a little fox in one <span class="kelime" tabindex="0" data-kelime="corner" data-anlam="The place where two sides meet.">corner</span>.</p>
-              <p>Then the fox smiled at Duru.</p>
-              <p>It jumped out and sat on her bed.</p>
-              <p>“Hello, Duru! I am Mino!” it said.</p>
-              <p>Duru looked and looked. “Can books talk?” she asked.</p>
+              <p>The pages were white.</p>
+              <p>Only the fox was in one <span class="kelime" tabindex="0" data-kelime="corner" data-anlam="The place where two sides meet.">corner</span>.</p>
+              <p>Then the fox winked.</p>
+              <p>It jumped out of the page and onto her bed.</p>
+              <p>“Hello, Duru! I am Mino!”</p>
+              <p>Duru was surprised. She rubbed her eyes.</p>
+              <p>“Can books talk?” she asked.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s02.mp3" preload="auto"></audio>
@@ -723,9 +743,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 2;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["That night, Duru opened the book in bed.", "The pages were white, with a little fox in one corner.", "Then the fox smiled at Duru.", "It jumped out and sat on her bed.", "“Hello, Duru! I am Mino!” it said.", "Duru looked and looked. “Can books talk?” she asked."];
+  const SATIRLAR = ["That night, Duru opened the book in bed.", "The pages were white.", "Only the fox was in one corner.", "Then the fox winked.", "It jumped out of the page and onto her bed.", "“Hello, Duru! I am Mino!”", "Duru was surprised. She rubbed her eyes.", "“Can books talk?” she asked."];
   const R = 'img/step02/';
-  const CONFIG = {"durak": {"i": 29, "soru": "The fox smiled at Duru. What will it do now?", "secenekler": [["🤸", "Jump out of the book"], ["😴", "Go to sleep"], ["💨", "Disappear"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "ikili", "ad": "Real or imaginary?", "soru": "Can this really happen, or is it imaginary?", "etiketler": [["🌍", "Real"], ["✨", "Imaginary"]], "satirlar": [{"t": "Duru opened the book in bed.", "c": 0, "not_": "This can happen every night."}, {"t": "The fox jumped out of the book.", "c": 1, "not_": "A fox cannot come out of a book."}, {"t": "The fox said, “Hello, Duru!”", "c": 1, "not_": "Foxes cannot talk."}, {"t": "Duru looked and looked.", "c": 0, "not_": "We do that when we are surprised."}], "ipucu": "Can you see this in real life?", "bitti": "You got them all! In stories, imaginary things happen.", "kodlar": ["KB2.7", "KB2.10", "A1.R5"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "How did she feel?", "mino": "Touch the right picture!", "sorular": [{"soru": "“Duru <b>looked and looked</b>.” How did Duru feel?", "dogru": 0, "kartlar": [{"ad": "Surprised", "img": "duru_ovustur"}, {"ad": "Sad", "img": "duru_agla"}, {"ad": "Sleepy", "img": "duru_esne"}], "ipucu": "A fox came out of a book! How do you feel then?", "iyi": "Yes! She looked and looked because she was surprised."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "secim", "ad": "What does it mean?", "mino": "Think about the fox!", "sorular": [{"soru": "“The fox <b>jumped out</b>.” What does it mean?", "dogru": 0, "kartlar": [{"ad": "It came out of the book fast"}, {"ad": "It went to sleep"}, {"ad": "It read the book"}], "ipucu": "Where was the fox first? In the book. And then?", "iyi": "Yes! It jumped out of the page and sat on the bed."}], "kodlar": ["A1.W3", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "harf", "ad": "Write!", "soru": "Write the name of the fox from the book.", "img": "ikon02_mino", "cevap": ["M", "I", "N", "O"], "havuz": ["M", "I", "N", "O", "W", "U", "A"], "ilk": "M", "benzer": {"W": "Almost! M and W look the same, but one is upside down.", "U": "Almost! O is a full circle, U is open at the top."}, "bitti": "MINO! Our fox with glasses.", "kodlar": ["A1.W5", "KB1"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 27, "soru": "The fox winked. What will it do now?", "secenekler": [["🤸", "Jump out of the book"], ["😴", "Go to sleep"], ["💨", "Disappear"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "ikili", "ad": "Real or imaginary?", "soru": "Can this really happen, or is it imaginary?", "etiketler": [["🌍", "Real"], ["✨", "Imaginary"]], "satirlar": [{"t": "Duru opened the book in bed.", "c": 0, "not_": "This can happen every night."}, {"t": "The fox jumped out of the book.", "c": 1, "not_": "A fox cannot come out of a book."}, {"t": "The fox said, “Hello, Duru!”", "c": 1, "not_": "Foxes cannot talk."}, {"t": "Duru rubbed her eyes.", "c": 0, "not_": "We do that when we are surprised."}], "ipucu": "Can you see this in real life?", "bitti": "You got them all! In stories, imaginary things happen.", "kodlar": ["KB2.7", "KB2.10", "A1.R5"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "How did she feel?", "mino": "Touch the right picture!", "sorular": [{"soru": "“She <b>rubbed her eyes</b>.” How did Duru feel?", "dogru": 0, "kartlar": [{"ad": "Surprised", "img": "duru_ovustur"}, {"ad": "Sad", "img": "duru_agla"}, {"ad": "Sleepy", "img": "duru_esne"}], "ipucu": "A fox came out of a book! How do you feel then?", "iyi": "Yes! She rubbed her eyes because she was surprised."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "secim", "ad": "What does it mean?", "mino": "Think about the fox!", "sorular": [{"soru": "“It <b>jumped out</b> of the page.” What does it mean?", "dogru": 0, "kartlar": [{"ad": "It came out of the book fast"}, {"ad": "It went to sleep"}, {"ad": "It read the book"}], "ipucu": "Where was the fox first? In the book. And then?", "iyi": "Yes! It jumped out of the page and onto her bed."}], "kodlar": ["A1.W3", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "harf", "ad": "Write!", "soru": "Write the name of the fox from the book.", "img": "ikon02_mino", "cevap": ["M", "I", "N", "O"], "havuz": ["M", "I", "N", "O", "W", "U", "A"], "ilk": "M", "benzer": {"W": "Almost! M and W look the same, but one is upside down.", "U": "Almost! O is a full circle, U is open at the top."}, "bitti": "MINO! Our fox with glasses.", "kodlar": ["A1.W5", "KB1"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -767,6 +787,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -828,7 +849,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.45,0.77,0.99,1.21,2.83,2.99,3.53,3.73,4.03,4.19,4.31,4.59,5.27,5.45,5.73,6.03,6.39,6.61,6.75,7.01,7.31,7.53,7.77,8.87,9.07,9.27,9.49,9.97,10.25,11.07,11.31,11.59,11.93,12.13,12.33,12.45,12.65,13.41,13.71,14.43,14.59,14.87,15.17,15.33,16.43,16.73,16.99,17.23,17.91,18.13,18.43,19.19,19.43]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.63,1.03,1.31,1.55,1.99,2.99,3.55,3.61,3.99,4.19,4.31,4.61,5.43,5.61,5.87,6.15,7.09,7.39,7.65,7.89,8.13,8.29,8.49,9.53,9.75,9.95,10.23,11.19,11.37,11.61,11.81,11.89,12.07,12.23,12.47,12.63,12.89,13.67,14.11,15.01,15.25,15.49,16.65,16.93,17.13,17.87,18.07,18.31,18.51,19.25,19.51,19.85,20.47,20.75]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1209,5 +1230,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

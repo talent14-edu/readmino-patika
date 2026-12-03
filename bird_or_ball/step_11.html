@@ -522,6 +522,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .tas-grup .renk{width:32px; height:32px; border-width:3px}
   .etk:has(.tasarla) .mino{display:none}   /* yönerge soruda yazılı; küçük ekranda yer açılır */
 }
+@media (max-width:560px) and (max-height:700px){
+  .tas-onizleme{display:none}   /* 360x640: the bird preview would push the send button below the fold (step 18 has three groups) */
+}
 /* kelime kartları küçük telefonda (360x640) Mino kutusunun altına inmesin; İngilizce kartlar daha uzun */
 @media (max-width:560px){
   .kkart{padding:5px 9px; font-size:15px; border-width:2px; box-shadow:0 3px 0 var(--cizgi-k)}
@@ -538,7 +541,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .etk .soru{font-size:15px; padding:6px 10px}
   .yaz-alan{gap:8px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 11: Angry Words">
@@ -599,13 +617,12 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             </div>
             <div class="satirlar" id="satirlar">
               <p>Mino jumped out of the book.</p>
-              <p>“Oh, a paper mountain!”</p>
+              <p>“Wow! A paper mountain!”</p>
               <p>Duru <span class="kelime" tabindex="0" data-kelime="almost" data-anlam="Nearly. Not all the way.">almost</span> cried. “How can they go away?”</p>
               <p>Mino shook his head. “I can’t do that.</p>
               <p>You said these words. They are yours.”</p>
-              <p>Duru got angry. “You are no help!</p>
-              <p>Go away!”</p>
-              <p>A big crumpled ball fell from her mouth.</p>
+              <p>Duru got very angry. “You are no help! Go away!”</p>
+              <p>A big ball fell from her mouth.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s11.mp3" preload="auto"></audio>
@@ -725,9 +742,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 11;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Mino jumped out of the book.", "“Oh, a paper mountain!”", "Duru almost cried. “How can they go away?”", "Mino shook his head. “I can’t do that.", "You said these words. They are yours.”", "Duru got angry. “You are no help!", "Go away!”", "A big crumpled ball fell from her mouth."];
+  const SATIRLAR = ["Mino jumped out of the book.", "“Wow! A paper mountain!”", "Duru almost cried. “How can they go away?”", "Mino shook his head. “I can’t do that.", "You said these words. They are yours.”", "Duru got very angry. “You are no help! Go away!”", "A big ball fell from her mouth."];
   const R = 'img/step11/';
-  const CONFIG = {"durak": {"i": 19, "soru": "Duru asked, “How can they go away?” What will Mino say?", "secenekler": [["🙅", "“I can’t do that.”"], ["✨", "“I will make them go away!”"], ["🗑️", "“Throw them away.”"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Why?", "mino": "What did Mino say? Remember!", "sorular": [{"soru": "<b>Why</b> can’t Mino make the balls go away?", "dogru": 0, "kartlar": [{"ad": "Duru said the words. They are hers."}, {"ad": "Mino was very tired"}, {"ad": "The balls were too big"}], "ipucu": "What did Mino say? “You said these words…”", "iyi": "Yes! Our words are ours."}], "kodlar": ["A1.R6", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "How did he feel?", "mino": "Think about Mino’s words!", "sorular": [{"soru": "Mino said, “<b>Oh</b>, a paper mountain!” How did Mino feel?", "dogru": 0, "kartlar": [{"ad": "Surprised", "emo": "😲"}, {"ad": "Sleepy", "emo": "😴"}, {"ad": "Angry", "emo": "😠"}], "ipucu": "When do we say “Oh!”?", "iyi": "Yes! “Oh!” means I am surprised."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "ikili", "ad": "Bird or ball?", "soru": "If these words became paper, what would they be? Kind words are birds, rude words are balls!", "etiketler": [["🐦", "Bird"], ["⚪", "Ball"]], "satirlar": [{"t": "Go away!", "c": 1, "not_": "Angry and rude."}, {"t": "Can you help me?", "c": 0, "not_": "A kind question."}, {"t": "You are no help!", "c": 1, "not_": "That hurts."}, {"t": "You are right, thank you.", "c": 0, "not_": "Thank you becomes a bird."}], "ipucu": "Would you be happy to hear this?", "bitti": "You got them all! Angry words become balls.", "kodlar": ["A1.S5", "KB2.7", "SDB2.1"], "uygulama": "U10"}, {"id": "e4", "tip": "kelime", "ad": "Make a sentence!", "soru": "What did Duru do to Mino? Make a sentence with the cards.", "kartlar": ["Duru", "got angry", "with Mino.", "laughed", "with Ozan."], "cevap": ["Duru", "got angry", "with Mino."], "ipuclari": {"laughed": "Did Duru laugh? Look at the text: “Go away!”", "with Ozan.": "Who came out of the book? Ozan or Mino?"}, "ipucu": "Start with the name. Who did what?", "bitti": "Yes! Duru got angry with Mino, who wanted to help.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 19, "soru": "Duru asked, “How can they go away?” What will Mino say?", "secenekler": [["🙅", "“I can’t do that.”"], ["✨", "“I will make them go away!”"], ["🗑️", "“Throw them away.”"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "secim", "ad": "Why?", "mino": "What did Mino say? Remember!", "sorular": [{"soru": "<b>Why</b> can’t Mino make the balls go away?", "dogru": 0, "kartlar": [{"ad": "Duru said the words. They are hers."}, {"ad": "Mino was very tired"}, {"ad": "The balls were too big"}], "ipucu": "What did Mino say? “You said these words…”", "iyi": "Yes! Our words are ours."}], "kodlar": ["A1.R6", "KB2.10", "KB2.11"], "uygulama": "U8"}, {"id": "e2", "tip": "secim", "ad": "How did he feel?", "mino": "Think about Mino’s words!", "sorular": [{"soru": "Mino said, “<b>Wow!</b> A paper mountain!” How did Mino feel?", "dogru": 0, "kartlar": [{"ad": "Surprised", "emo": "😲"}, {"ad": "Sleepy", "emo": "😴"}, {"ad": "Angry", "emo": "😠"}], "ipucu": "When do we say “Wow!”?", "iyi": "Yes! “Wow!” means I am surprised."}], "kodlar": ["SDB1.1", "KB2.10"], "uygulama": "U11"}, {"id": "e3", "tip": "ikili", "ad": "Bird or ball?", "soru": "If these words became paper, what would they be? Kind words are birds, rude words are balls!", "etiketler": [["🐦", "Bird"], ["⚪", "Ball"]], "satirlar": [{"t": "Go away!", "c": 1, "not_": "Angry and rude."}, {"t": "Can you help me?", "c": 0, "not_": "A kind question."}, {"t": "You are no help!", "c": 1, "not_": "That hurts."}, {"t": "You are right, thank you.", "c": 0, "not_": "Thank you becomes a bird."}], "ipucu": "Would you be happy to hear this?", "bitti": "You got them all! Angry words become balls.", "kodlar": ["A1.S5", "KB2.7", "SDB2.1"], "uygulama": "U10"}, {"id": "e4", "tip": "kelime", "ad": "Make a sentence!", "soru": "What did Duru do to Mino? Make a sentence with the cards.", "kartlar": ["Duru", "got angry", "with Mino.", "laughed", "with Ozan."], "cevap": ["Duru", "got angry", "with Mino."], "ipuclari": {"laughed": "Did Duru laugh? Look at the text: “Go away!”", "with Ozan.": "Who came out of the book? Ozan or Mino?"}, "ipucu": "Start with the name. Who did what?", "bitti": "Yes! Duru got angry with Mino, who wanted to help.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -769,6 +786,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -830,7 +848,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.77,2.25,2.37,2.63,2.83,2.93,3.07,3.41,3.77,4.15,4.51,6.11,6.29,6.67,7.47,7.69,7.83,7.97,8.19,9.51,9.71,9.91,10.13,10.97,11.19,11.43,11.63,12.43,12.67,12.81,13.03,13.87,13.87,14.19,15.47,15.65,15.89,16.73,16.95,17.09,17.35,17.93,18.19,19.47,19.77,20.01,20.37,20.67,20.89,21.07,21.27]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.96,2.7,2.92,3.22,3.4,3.5,3.66,4.34,5.16,5.48,5.88,7.38,7.64,7.9,8.76,8.94,9.1,9.28,9.58,10.92,11.2,11.38,11.62,12.46,12.7,12.96,13.18,13.84,14.08,14.26,14.56,15.22,15.42,15.64,16.82,17.1,17.3,17.64,18.5,18.72,18.96,19.34,19.96,20.16,21.56,21.7,21.88,22.1,22.36,22.56,22.76]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1211,5 +1229,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

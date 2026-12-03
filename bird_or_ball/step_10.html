@@ -470,7 +470,22 @@ html[data-sinif="1"],html[data-sinif="2"]{--okuma:'Andika','Nunito',system-ui,sa
 html[data-sinif="1"] .satirlar,html[data-sinif="2"] .satirlar{font-weight:400; line-height:1.8}
 html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekmece,html[data-sinif="2"] .cekmece{font-weight:400}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 10: A Paper Mountain">
@@ -528,11 +543,11 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             <div class="baslik-satir"><h1 class="bolum-baslik"><span class="no">10.</span> A Paper Mountain</h1></div>
             <div class="satirlar" id="satirlarSen">
               <p>That evening, Duru opened her door.</p>
-              <p>Oh no! A mountain of crumpled balls fell on her.</p>
-              <p>The balls filled every corner of her room.</p>
-              <p>Her bed and her desk were under the balls.</p>
+              <p>Rustle! A mountain of crumpled balls fell on her.</p>
+              <p>More and more balls were in every corner of her room.</p>
+              <p>Her bed, desk and floor were under the balls.</p>
               <p>Duru swam through them.</p>
-              <p>At last, she got to her bed. She took out the orange book.</p>
+              <p>At last, she took the orange book from under her pillow.</p>
             </div>
             <div class="kayit" id="kayit">
               <p class="kayit-bilgi" id="kayitBilgi"><img src="img/mino_selam.webp" alt=""><span>This time <b>you</b> read the page first. Read with your voice, at your own speed. Your voice does not leave this computer.</span></p>
@@ -565,11 +580,11 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             </div>
             <div class="satirlar" id="satirlar">
               <p>That evening, Duru opened her door.</p>
-              <p>Oh no! A <span class="kelime" tabindex="0" data-kelime="mountain" data-anlam="A very, very big hill.">mountain</span> of crumpled balls fell on her.</p>
-              <p>The balls filled every corner of her room.</p>
-              <p>Her bed and her desk were under the balls.</p>
+              <p>Rustle! A <span class="kelime" tabindex="0" data-kelime="mountain" data-anlam="A very, very big hill.">mountain</span> of crumpled balls fell on her.</p>
+              <p>More and more balls were in every corner of her room.</p>
+              <p>Her bed, desk and floor were under the balls.</p>
               <p>Duru swam through them.</p>
-              <p>At last, she got to her bed. She took out the orange book.</p>
+              <p>At last, she took the orange book from under her pillow.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s10.mp3" preload="auto"></audio>
@@ -681,7 +696,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 10;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["That evening, Duru opened her door.", "Oh no! A mountain of crumpled balls fell on her.", "The balls filled every corner of her room.", "Her bed and her desk were under the balls.", "Duru swam through them.", "At last, she got to her bed. She took out the orange book."];
+  const SATIRLAR = ["That evening, Duru opened her door.", "Rustle! A mountain of crumpled balls fell on her.", "More and more balls were in every corner of her room.", "Her bed, desk and floor were under the balls.", "Duru swam through them.", "At last, she took the orange book from under her pillow."];
   const R = 'img/step10/';
   // Cold read: the words to be read (title excluded; if the child reads the title too it is ignored)
   const BASLIK = ['A', 'Paper', 'Mountain'];
@@ -690,7 +705,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // Write: letter cards (look-alike distractors) and word cards (hugged / Lale meaning distractors)
   const YAZ = { cevap: ['B', 'O', 'O', 'K'], havuz: ['B', 'O', 'O', 'K', 'D', 'P', 'C'], ilk: 'B',
     benzer: { 'D': 'Almost! B has two round parts, D has one.', 'P': 'Almost! B has two round parts, P has one.', 'C': 'Almost! O is a full circle, C is open.' } };
-  const CUMLE = { cevap: ['The room', 'was full of', 'crumpled balls.'], kartlar: ['The room', 'was full of', 'crumpled balls.', 'colorful birds.', 'was empty.'] };
+  const CUMLE = { cevap: ['The room', 'was full of', 'crumpled balls.'], kartlar: ['The room', 'was full of', 'crumpled balls.', 'colourful birds.', 'was empty.'] };
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -732,6 +747,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     [['#p-oku', satirBox], ['#p-senoku', $('#satirlarSen')]].forEach(([pn, box]) => {
       if ($(pn).hidden) return;
       box.style.removeProperty('--sigdir'); if (yazi !== 0 && box._taban) { box.style.setProperty('--sigdir', Math.max(12, box._taban + yazi * 2) + 'px'); return; }
@@ -793,7 +809,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.71,2.47,2.73,3.27,3.45,3.77,3.99,4.27,4.99,6.13,6.29,6.65,6.91,7.17,7.51,7.75,7.91,8.89,9.03,9.29,9.57,10.05,10.37,10.55,10.71,11.75,11.99,12.21,12.37,12.59,12.85,13.05,13.33,13.53,14.77,15.07,15.45,15.67,16.55,16.89,17.41,17.59,17.77,17.91,18.07,18.85,19.07,19.23,19.39,19.55,19.75]/*ZAMAN*/;
+const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.57,0.77,2.27,2.55,3.05,3.33,3.63,3.87,4.17,5.63,5.75,6.03,6.39,6.73,7.41,7.47,7.67,8.59,8.95,9.07,9.29,9.61,9.81,10.07,10.43,10.71,10.89,11.15,11.95,12.21,12.69,13.09,13.25,13.47,13.81,14.15,14.35,15.59,15.75,16.25,16.45,17.41,17.75,18.17,18.39,18.57,18.83,19.05,19.31,19.53,19.75,19.95]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1223,7 +1239,7 @@ const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.71,2.47,2.73,3.27,3.45,3.77,3.99,4.27,
       setTimeout(bitir, 1200); return;
     }
     yanlisCevap(e2bq); $('#cumle').classList.add('hatali');
-    const anlam = yazilan.includes('colorful birds.') ? 'Were there birds or balls in the room? Look at the text.'
+    const anlam = yazilan.includes('colourful birds.') ? 'Were there birds or balls in the room? Look at the text.'
       : yazilan.includes('was empty.') ? 'Was the room empty? The bed and the desk were under the balls!' : 'Start with “The room”. What was it like?';
     mino('#e2Mino', anlam, 'dur');
     setTimeout(() => { cumle.length = 0; $('#cumle').classList.remove('hatali'); cumleCiz(); }, 1300);
@@ -1280,5 +1296,25 @@ const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.47,0.71,2.47,2.73,3.27,3.45,3.77,3.99,4.27,
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

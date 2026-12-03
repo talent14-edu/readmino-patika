@@ -394,7 +394,22 @@ html[data-sinif="1"],html[data-sinif="2"]{--okuma:'Andika','Nunito',system-ui,sa
 html[data-sinif="1"] .satirlar,html[data-sinif="2"] .satirlar{font-weight:400; line-height:1.8}
 html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekmece,html[data-sinif="2"] .cekmece{font-weight:400}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 1: The Orange Book">
@@ -454,12 +469,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
               <button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button>
             </div>
             <div class="satirlar" id="satirlar">
-              <p>Thursday was Duru’s favorite day.</p>
-              <p>On Thursdays, her class went to the <span class="kelime" tabindex="0" data-kelime="library" data-anlam="A room with many books. You can borrow them.">library</span>.</p>
+              <p>Thursday was Duru’s favourite day.</p>
+              <p>That day, her class went to the <span class="kelime" tabindex="0" data-kelime="library" data-anlam="A room with many books. You can borrow them.">library</span>.</p>
               <p>Duru saw an interesting book.</p>
               <p>It was small and orange, on the bottom <span class="kelime" tabindex="0" data-kelime="shelf" data-anlam="A long board on a wall or in a bookcase. Books stand on it.">shelf</span>.</p>
-              <p>There was a fox with glasses on the cover. It asked, “Bird or ball?”</p>
-              <p>Ms. Selin gave it to Duru.</p>
+              <p>The cover had a fox with glasses.</p>
+              <p>It asked an interesting question: “Bird or ball?”</p>
+              <p>Duru borrowed it from Ms. Selin, the librarian.</p>
             </div>
             <div class="sozluk" id="sozluk" hidden></div>
             <audio id="okumaSes" src="ses/s01.mp3" preload="auto"></audio>
@@ -567,12 +583,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   const ADIM = 1;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz, sonuca bilgi olarak eklenir)
   const SATIRLAR = [
-    "Thursday was Duru’s favorite day.",
-    "On Thursdays, her class went to the library.",
+    "Thursday was Duru’s favourite day.",
+    "That day, her class went to the library.",
     "Duru saw an interesting book.",
     "It was small and orange, on the bottom shelf.",
-    "There was a fox with glasses on the cover. It asked, “Bird or ball?”",
-    "Ms. Selin gave it to Duru."
+    "The cover had a fox with glasses.",
+    "It asked an interesting question: “Bird or ball?”",
+    "Duru borrowed it from Ms. Selin, the librarian."
   ];
   const R = 'img/step01/';
 
@@ -583,7 +600,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     { soru: '<b>Where</b> did Duru find the book?', tur: 'yer', dogru: 0,
       kartlar: [{ad:'In the library', img:'yer_kutuphane'}, {ad:'In the park', img:'yer_park'}, {ad:'In the kitchen', img:'yer_mutfak'}],
       ipucu: 'Where did her class go? Look at the text.' },
-    { soru: '<b>Which</b> day was Duru’s favorite?', tur: 'gun', dogru: 1,
+    { soru: '<b>Which</b> day was Duru’s favourite?', tur: 'gun', dogru: 1,
       kartlar: [{ad:'Monday'}, {ad:'Thursday'}, {ad:'Saturday'}],
       ipucu: 'The first sentence starts with this day.' }
   ];
@@ -601,10 +618,10 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   };
 
   const E3 = [
-    { t: 'Her class went to the library.', c: 'D', not: 'They went there on Thursdays.' },
+    { t: 'Her class went to the library.', c: 'D', not: 'They went there on Thursday.' },
     { t: 'The orange book was on the top shelf.', c: 'Y', not: 'It was on the bottom shelf.' },
-    { t: 'There was a fox with glasses on the cover.', c: 'D', not: 'That fox is Mino!' },
-    { t: 'Duru bought the book.', c: 'Y', not: 'Ms. Selin gave it to her.' }
+    { t: 'The cover had a fox with glasses.', c: 'D', not: 'That fox is Mino!' },
+    { t: 'Duru bought the book.', c: 'Y', not: 'She borrowed it from Ms. Selin.' }
   ];
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -647,6 +664,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -708,7 +726,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.3,0.8,2.38,2.48,2.8,3.32,3.68,4.46,4.76,5.46,5.64,5.84,6.06,6.2,6.32,7.6,7.84,8.04,8.34,8.72,9.54,9.66,9.94,10.42,10.74,11.08,11.24,11.38,11.62,12.52,12.66,12.88,13.06,13.28,13.54,13.98,14.2,14.36,15.08,15.32,16.12,16.62,17.08,18.22,18.48,18.76,18.96,19.14,19.28]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.0,0.34,0.96,2.58,2.94,3.34,3.86,4.2,5.36,5.6,5.84,6.1,6.36,6.62,6.8,6.96,8.24,8.44,8.68,8.96,9.46,10.46,10.64,10.9,11.32,11.62,12.14,12.6,12.82,13.06,13.98,14.2,14.44,14.68,14.9,15.18,15.44,16.46,16.64,16.94,17.3,17.8,18.92,19.38,19.8,21.16,21.56,21.94,22.22,22.36,22.78,23.22,23.46]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1001,5 +1019,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

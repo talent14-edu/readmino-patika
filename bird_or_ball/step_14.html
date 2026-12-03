@@ -522,6 +522,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .tas-grup .renk{width:32px; height:32px; border-width:3px}
   .etk:has(.tasarla) .mino{display:none}   /* yönerge soruda yazılı; küçük ekranda yer açılır */
 }
+@media (max-width:560px) and (max-height:700px){
+  .tas-onizleme{display:none}   /* 360x640: the bird preview would push the send button below the fold (step 18 has three groups) */
+}
 /* kelime kartları küçük telefonda (360x640) Mino kutusunun altına inmesin; İngilizce kartlar daha uzun */
 @media (max-width:560px){
   .kkart{padding:5px 9px; font-size:15px; border-width:2px; box-shadow:0 3px 0 var(--cizgi-k)}
@@ -538,7 +541,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .etk .soru{font-size:15px; padding:6px 10px}
   .yaz-alan{gap:8px}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
 </head>
 <body>
 <article class="kabuk" aria-label="Step 14: The Next Day">
@@ -599,10 +617,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
             </div>
             <div class="satirlar" id="satirlar">
               <p>Next morning, Duru put all the balls in her bag.</p>
-              <p>At school, she found Mert.</p>
-              <p>“Sorry I pushed you yesterday.</p>
-              <p>You go first.”</p>
-              <p>A ball opened and became a <span class="kelime" tabindex="0" data-kelime="colorful" data-anlam="With many colors.">colorful</span> bird.</p>
+              <p>At school, she went to Mert.</p>
+              <p>“I pushed you yesterday. Sorry. You go first.”</p>
+              <p>One ball became a <span class="kelime" tabindex="0" data-kelime="colourful" data-anlam="With many colours.">colourful</span> bird.</p>
               <p>In class, she told Efe, “Sorry, I didn’t let you finish.”</p>
               <p>Efe smiled. Another ball became a bird.</p>
             </div>
@@ -728,9 +745,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 (() => {
   const ADIM = 14;
   let TAHMIN = null; // giriş ekranındaki tahmin (puanlanmaz)
-  const SATIRLAR = ["Next morning, Duru put all the balls in her bag.", "At school, she found Mert.", "“Sorry I pushed you yesterday.", "You go first.”", "A ball opened and became a colorful bird.", "In class, she told Efe, “Sorry, I didn’t let you finish.”", "Efe smiled. Another ball became a bird."];
+  const SATIRLAR = ["Next morning, Duru put all the balls in her bag.", "At school, she went to Mert.", "“I pushed you yesterday. Sorry. You go first.”", "One ball became a colourful bird.", "In class, she told Efe, “Sorry, I didn’t let you finish.”", "Efe smiled. Another ball became a bird."];
   const R = 'img/step14/';
-  const CONFIG = {"durak": {"i": 25, "soru": "Duru said sorry to Mert. What will happen to the ball?", "secenekler": [["🐦", "It will become a bird"], ["⚪", "It will stay a ball"], ["💨", "It will go away"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "sira", "ad": "Put in order!", "soru": "Put the events in order. The first one goes in the first box.", "kartlar": ["Duru put the balls in her bag.", "Duru said sorry to Mert.", "Duru said sorry to Efe."], "ilk": "What did Duru do at home first?", "bitti": "Right order! Every sorry became a bird.", "kodlar": ["A1.L4", "A1.W2", "KB2.3"], "uygulama": "U13"}, {"id": "e2", "tip": "secim", "ad": "Remember!", "mino": "Remember the earlier pages!", "sorular": [{"soru": "What did Duru do to Mert yesterday?", "dogru": 0, "kartlar": [{"ad": "She pushed him"}, {"ad": "She hugged him"}, {"ad": "She gave him a crayon"}], "ipucu": "Remember page 6: at school.", "iyi": "Yes! Duru pushed Mert."}, {"soru": "What did Duru do to Efe yesterday?", "dogru": 0, "kartlar": [{"ad": "She did not let him finish"}, {"ad": "She pushed him"}, {"ad": "She took his crayon"}], "ipucu": "Remember page 7: the riddle.", "iyi": "Yes! She did not let Efe finish."}], "kodlar": ["KB2.8", "A1.R6", "KB2.10"], "uygulama": "U8"}, {"id": "e3", "tip": "secim", "ad": "What does it mean?", "mino": "What did Duru mean?", "sorular": [{"soru": "“<b>You go first.</b>” What does Duru mean?", "dogru": 0, "kartlar": [{"ad": "Your turn is before mine."}, {"ad": "Go away."}, {"ad": "Run fast."}], "ipucu": "Yesterday Duru pushed Mert to get in front. And now?", "iyi": "Yes! Now Duru lets Mert go first."}], "kodlar": ["A1.W3", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "I think…", "onek": ["I think", "Duru"], "soru": "Duru took the balls to Mert and Efe. What do you think? Finish the sentence.", "kartlar": ["was brave", "because", "she fixed her mistake.", "ran away", "she listened to nobody."], "cevap": ["was brave", "because", "she fixed her mistake."], "ipuclari": {"ran away": "Did Duru run away? No, she went and said sorry.", "she listened to nobody.": "What did Duru do on this page? She said sorry."}, "ipucu": "First your idea, then the reason with “because”.", "bitti": "Nice thinking! Fixing a mistake is brave.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
+  const CONFIG = {"durak": {"i": 26, "soru": "Duru said sorry to Mert. What will happen to the ball?", "secenekler": [["🐦", "It will become a bird"], ["⚪", "It will stay a ball"], ["💨", "It will go away"]], "kodlar": ["A1.L3", "KB2.12", "E3.2"]}, "giris_kodlar": ["A1.R4", "KB2.11", "KB2.12", "OB4", "E1.1"], "etkinlikler": [{"id": "e1", "tip": "sira", "ad": "Put in order!", "soru": "Put the events in order. The first one goes in the first box.", "kartlar": ["Duru put the balls in her bag.", "Duru said sorry to Mert.", "Duru said sorry to Efe."], "ilk": "What did Duru do at home first?", "bitti": "Right order! Every sorry became a bird.", "kodlar": ["A1.L4", "A1.W2", "KB2.3"], "uygulama": "U13"}, {"id": "e2", "tip": "secim", "ad": "Remember!", "mino": "Remember the earlier pages!", "sorular": [{"soru": "What did Duru do to Mert yesterday?", "dogru": 0, "kartlar": [{"ad": "She pushed him"}, {"ad": "She hugged him"}, {"ad": "She gave him a crayon"}], "ipucu": "Remember page 6: at school.", "iyi": "Yes! Duru pushed Mert."}, {"soru": "What did Duru do to Efe yesterday?", "dogru": 0, "kartlar": [{"ad": "She did not let him finish"}, {"ad": "She pushed him"}, {"ad": "She took his crayon"}], "ipucu": "Remember page 7: the riddle.", "iyi": "Yes! She did not let Efe finish."}], "kodlar": ["KB2.8", "A1.R6", "KB2.10"], "uygulama": "U8"}, {"id": "e3", "tip": "secim", "ad": "What does it mean?", "mino": "What did Duru mean?", "sorular": [{"soru": "“<b>You go first.</b>” What does Duru mean?", "dogru": 0, "kartlar": [{"ad": "Your turn is before mine."}, {"ad": "Go away."}, {"ad": "Run fast."}], "ipucu": "Yesterday Duru pushed Mert to get in front. And now?", "iyi": "Yes! Now Duru lets Mert go first."}], "kodlar": ["A1.W3", "KB1", "KB2.6"], "uygulama": "U7"}, {"id": "e4", "tip": "kelime", "ad": "I think…", "onek": ["I think", "Duru"], "soru": "Duru took the balls to Mert and Efe. What do you think? Finish the sentence.", "kartlar": ["was brave", "because", "she fixed her mistake.", "ran away", "she listened to nobody."], "cevap": ["was brave", "because", "she fixed her mistake."], "ipuclari": {"ran away": "Did Duru run away? No, she went and said sorry.", "she listened to nobody.": "What did Duru do on this page? She said sorry."}, "ipucu": "First your idea, then the reason with “because”.", "bitti": "Nice thinking! Fixing a mistake is brave.", "kodlar": ["A1.W4", "A1.W5", "KB1", "KB2.13", "E1.5"], "uygulama": "U11", "kanit": "uretim"}]};
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -772,6 +789,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   let yazi = 0;
   const satirBox = $('#satirlar');
   function sigdir() {
+    if (matchMedia('(max-width:560px)').matches) { [satirBox, $('#satirlarSen')].forEach(b => b && b.style.removeProperty('--sigdir')); window.kutuIpucu && window.kutuIpucu(); return; }   // telefonda küçültme yok, kutu kayar (kutu_kaydir.py)
     if ($('#p-oku').hidden) return;
     satirBox.style.removeProperty('--sigdir'); if (yazi !== 0 && satirBox._taban) { satirBox.style.setProperty('--sigdir', Math.max(12, satirBox._taban + yazi * 2) + 'px'); return; }
     let px = parseFloat(getComputedStyle(satirBox).fontSize);
@@ -833,7 +851,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   // ===== SESLİ OKUMA: Vids anlatıcısı + kelime takibi =====
   // OKUMA_ZAMAN: ekrandaki her kelimenin (başlık dahil, bölüm numarası hariç) sesteki başlangıç saniyesi.
   // ses/vids/zamanla.py doldurur.
-  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.43,0.73,1.97,2.25,2.79,3.11,3.39,3.71,3.87,4.07,4.19,4.45,4.67,5.13,5.43,5.63,5.91,6.85,7.29,7.51,7.77,7.95,8.79,8.99,9.19,10.35,10.61,10.85,11.39,11.71,12.01,12.27,12.55,13.65,13.83,14.13,14.35,14.57,15.05,15.63,15.75,15.95,16.11,16.35,17.09,17.63,18.43,18.95,19.23,19.57,19.77]/*ZAMAN*/;
+  const OKUMA_ZAMAN = /*ZAMAN*/[0.25,0.49,0.81,1.97,2.19,2.57,2.75,3.01,3.31,3.43,3.61,3.71,3.93,4.19,4.75,5.17,5.35,5.55,5.73,6.47,6.63,6.85,7.05,7.85,8.53,8.71,8.89,10.17,10.41,10.57,10.83,11.07,11.29,12.41,12.67,13.05,13.25,13.47,14.43,14.77,14.89,15.03,15.17,15.41,16.53,16.83,17.75,18.03,18.23,18.53,18.73]/*ZAMAN*/;
   const DINLEME = { baslatma: 0, tamamlama: 0 };
   (function () {
     const metinler = [];
@@ -1214,5 +1232,25 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   git('giris');
 })();
 </script>
+<script>/* kutu_kaydir.py */
+(() => {
+  const tel = () => matchMedia('(max-width:560px)').matches;
+  const kutular = ['#satirlar', '#satirlarSen'].map(s => document.querySelector(s)).filter(Boolean);
+  const ipucu = new Map();
+  kutular.forEach(b => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'kaydir-ipucu'; d.hidden = true;
+    d.textContent = '↓ Scroll'; d.setAttribute('aria-label', 'Scroll down for more text');
+    d.onclick = () => b.scrollBy({ top: b.clientHeight * 0.7, behavior: 'smooth' });
+    b.after(d); ipucu.set(b, d);
+    b.addEventListener('scroll', () => window.kutuIpucu(), { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(() => window.kutuIpucu()).observe(b);
+  });
+  window.kutuIpucu = () => kutular.forEach(b => {
+    const devami = tel() && b.offsetParent !== null && b.scrollHeight - b.scrollTop - b.clientHeight > 6;
+    b.classList.toggle('devami', devami); ipucu.get(b).hidden = !devami;
+  });
+  addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
+})();
+/* kutu_kaydir.py son */</script>
 </body>
 </html>

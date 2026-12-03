@@ -6,5 +6,37 @@
     "seviye": "CEFR A1",
     "kapak": "img/s01.webp",
     "ozet": "Duru finds a small orange book with a fox on the cover. Read the story and play, step by step."
+  },
+  {
+    "klasor": "compass",
+    "baslik": "The Compass That Doesn’t Point North",
+    "sinif": "Grade 3",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Kerem finds an old compass that never points north. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ivy_building",
+    "baslik": "The Secret of the Ivy Building",
+    "sinif": "Grade 4",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Elif keeps a notebook about the neighbours in the ivy building. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ninth_stone",
+    "baslik": "The Ninth Stone",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Defne learns an old board game from her grandma, and one stone is missing. Read the story and play, step by step."
+  },
+  {
+    "klasor": "homi_robot",
+    "baslik": "The Robot Whose Skirts Rang Bells",
+    "sinif": "Grade 6",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Çağan and his home robot Homi learn what Turkish idioms really mean. Read the story and play, step by step."
   }
 ]

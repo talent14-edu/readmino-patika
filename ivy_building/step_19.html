@@ -1,19 +1,6 @@
 <!doctype html>
 <html lang="en" data-sinif="4">
-<head><!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
-(function(){try{var us=/_us\.html$/.test(location.pathname),s=localStorage.getItem('readmino_yazim');
-if(s==='us'&&!us)location.replace(location.pathname.replace(/\.html$/,'_us.html')+location.search+location.hash);
-else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.html')+location.search+location.hash);}catch(e){}})();
-</script><style>/* yazim_us.py */
-.arac.yazim{gap:2px; padding:3px}
-.arac.yazim button{min-width:0; padding:0 9px; height:30px; border-radius:999px; border:0; background:transparent;
-  font:800 13px var(--baslik,inherit); letter-spacing:.04em; color:var(--murekkep,#2b2b2b); cursor:pointer}
-.arac.yazim button[aria-pressed="true"]{background:var(--mavi,#2f6fd6); color:#fff; box-shadow:0 2px 0 var(--mavi-k,#1d4ea3)}
-.arac.yazim button:focus-visible{outline:3px solid var(--sari-k,#f5b400); outline-offset:1px}
-/* phone: the top bar wraps; the switch sits in the empty right end of the first row instead of pushing a third row */
-@media (max-width:560px){ header.ust{position:relative} .arac.yazim{position:absolute; top:9px; right:10px; z-index:2}
-  .arac.yazim button{padding:0 8px; height:28px; font-size:12px} }
-</style><!-- yazim_us.py son -->
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Step 19 · Review 2 (Hard) · The Secret of the Ivy Building</title>
@@ -618,8 +605,38 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .sira-yuva{padding:18px 4px 3px; font-size:12px; line-height:1.15}
   .sira-kart{padding:3px 4px; font-size:12px; line-height:1.15}
 }
-/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}</style>
-</head>
+/*CTF*/.ctf-sifre{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px}.ctf-sifre p{margin:0; font:700 clamp(14px,2.1vh,17px) var(--okuma); color:var(--murekkep)}@media (max-height:700px){#sonucKutu .ozet{display:none} #sonucKutu img.mino-b{height:64px} #sonucKutu .sifre-kod{font-size:22px; padding:4px 16px}}
+/* kutu_kaydir.py: telefonda okuma kutusu kayar */
+@media (max-width:560px){
+  .satirlar{position:relative; overscroll-behavior:contain}
+  .baslik-satir{flex-wrap:wrap; row-gap:6px} .baslik-satir .dinle-btn{flex-shrink:1; min-width:0; max-width:100%}
+  .satirlar.devami{-webkit-mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25)); mask-image:linear-gradient(#000 calc(100% - 44px),rgba(0,0,0,.25))}
+  .kaydir-ipucu{align-self:center; position:relative; z-index:3; margin:-40px 0 4px; padding:5px 16px; border:0; border-radius:99px;
+    background:var(--turuncu,#E8650A); color:#fff; font:800 14px var(--baslik,inherit); box-shadow:0 3px 10px rgba(0,0,0,.18); cursor:pointer;
+    animation:kaydirZipla 1.6s ease-in-out infinite}
+  .kaydir-ipucu[hidden]{display:none}
+}
+@media not all and (max-width:560px){ .kaydir-ipucu{display:none} }
+@keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
+/* kutu_kaydir.py son */
+</style>
+<!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
+(function(){try{var us=/_us\.html$/.test(location.pathname),s=localStorage.getItem('readmino_yazim');
+if(s==='us'&&!us)location.replace(location.pathname.replace(/\.html$/,'_us.html')+location.search+location.hash);
+else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.html')+location.search+location.hash);}catch(e){}})();
+</script><style>/* yazim_us.py */
+/* Readmino gives no code: the CTF code box on the result screen stays hidden (Ben, 2026-12-11) */
+.ctf-sifre{display:none!important}
+.arac.yazim{gap:2px; padding:3px}
+.arac.yazim button{min-width:0; padding:0 9px; height:30px; border-radius:999px; border:0; background:transparent;
+  font:800 13px var(--baslik,inherit); letter-spacing:.04em; color:var(--murekkep,#2b2b2b); cursor:pointer}
+.arac.yazim button[aria-pressed="true"]{background:var(--mavi,#2f6fd6); color:#fff; box-shadow:0 2px 0 var(--mavi-k,#1d4ea3)}
+.arac.yazim button:focus-visible{outline:3px solid var(--sari-k,#f5b400); outline-offset:1px}
+/* phone: the top bar wraps; the switch sits in the empty right end of the first row instead of pushing a third row */
+@media (max-width:560px){ header.ust{position:relative} .arac.yazim{position:absolute; top:9px; right:10px; z-index:2}
+  .arac.yazim button{padding:0 8px; height:28px; font-size:12px} }
+</style><!-- yazim_us.py son --></head>
 <body>
 <article class="kabuk" aria-label="Step 19: Review 2 (Hard)">
   <header class="ust">
@@ -1523,7 +1540,13 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
     ilerle('sonuc');
   }
 
-  git('giris');
+  /*yazim_us.py:durum*/ window.__yzDurum = () => ({ ad: SIRA.find(s => !$('#p-' + s).hidden) || 'giris', acik, toplam, KAYIT, EKSTRA: typeof EKSTRA !== 'undefined' ? EKSTRA : [] });
+  (() => { let d = null; try { d = JSON.parse(sessionStorage.getItem('readmino_yazim_durum') || 'null'); sessionStorage.removeItem('readmino_yazim_durum'); } catch (e) {}
+    if (!d || d.yol !== location.pathname.replace(/_us\.html$/, '.html') || !SIRA.includes(d.ad)) { git('giris'); return; }
+    acik = Math.max(acik, d.acik | 0); toplam = d.toplam | 0; KAYIT.push(...(d.KAYIT || [])); if (typeof EKSTRA !== 'undefined') EKSTRA.push(...(d.EKSTRA || []));
+    $('#damlaSay').textContent = toplam;
+    if (d.ad === 'sonuc') { git(SIRA[SIRA.length - 2]); bitir(); } else git(d.ad);
+  })(); /*yazim_us.py:durum son*/
 })();
 </script>
 <script>/* kutu_kaydir.py */
@@ -1550,6 +1573,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 document.querySelectorAll('.arac.yazim button').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.yazim, us=/_us\.html$/.test(location.pathname);
   try{localStorage.setItem('readmino_yazim',v);}catch(e){}
+  if((v==='us')!==us && window.__yzDurum){try{sessionStorage.setItem('readmino_yazim_durum',JSON.stringify(Object.assign({yol:location.pathname.replace(/_us\.html$/,'.html')},window.__yzDurum())));}catch(e){}}
   if((v==='us')!==us) location.replace(us?location.pathname.replace(/_us\.html$/,'.html'):location.pathname.replace(/\.html$/,'_us.html'));
 });});
 </script><!-- yazim_us.py son --></body>

@@ -1282,16 +1282,18 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
     const onek = e.onek || [], cevaplar = e.cevaplar || [e.cevap];
     const q = soru(e.id, [...onek, ...e.cevap].join(' '), 3, $(`#${e.id}Hak`)); q.uretim = [];
     const cumle = [], kutu = $(`#${e.id}Cumle`);
+    let beklet = null; const sifirla = () => { clearTimeout(beklet); beklet = null; cumle.length = 0; kutu.classList.remove('hatali'); ciz(); }; /* yanlış sonrası 1,3 sn içinde basılan kelime yutulmasın */
     $(`#${e.id}Kartlar`).innerHTML = karistir(e.kartlar.map((w, i) => ({ w, i }))).map(x => `<button type="button" class="kkart" data-k="${x.i}">${x.w}</button>`).join('');
     const ciz = () => {
       kutu.innerHTML = onek.map(w => `<span class="kkart sabit">${w}</span>`).join('') + cumle.map((k, i) => `<button type="button" class="kkart" data-i="${i}">${e.kartlar[k]}</button>`).join('');
-      $$('.kkart', kutu).forEach(b => b.onclick = () => { if (kutu.classList.contains('dogru')) return; cumle.splice(Number(b.dataset.i), 1); cal('tik'); ciz(); });
+      $$('.kkart', kutu).forEach(b => b.onclick = () => { if (kutu.classList.contains('dogru')) return; if (beklet) { sifirla(); return; } cumle.splice(Number(b.dataset.i), 1); cal('tik'); ciz(); });
       $$(`#${e.id}Kartlar .kkart`).forEach(b => b.disabled = cumle.includes(Number(b.dataset.k)));
       $(`#${e.id}Kontrol`).disabled = cumle.length !== e.cevap.length;
     };
-    $$(`#${e.id}Kartlar .kkart`).forEach(b => b.onclick = () => { if (cumle.length >= e.cevap.length) return; cumle.push(Number(b.dataset.k)); cal('tik'); ciz(); });
-    $(`#${e.id}Sil`).onclick = () => { cumle.length = 0; kutu.classList.remove('hatali'); cal('tik'); ciz(); };
+    $$(`#${e.id}Kartlar .kkart`).forEach(b => b.onclick = () => { if (beklet) sifirla(); if (cumle.length >= e.cevap.length) return; cumle.push(Number(b.dataset.k)); cal('tik'); ciz(); });
+    $(`#${e.id}Sil`).onclick = () => { sifirla(); cal('tik'); };
     $(`#${e.id}Kontrol`).onclick = () => {
+      if (beklet) return;
       const yazilan = cumle.map(k => e.kartlar[k]); q.uretim.push([...onek, ...yazilan].join(' '));
       if (cevaplar.some(c => c.join(' ') === yazilan.join(' '))) {
         kutu.classList.add('dogru'); $$(`#${e.id}Kartlar .kkart, #${e.id}Sil, #${e.id}Kontrol`).forEach(b => b.disabled = true);
@@ -1300,7 +1302,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
       yanlisCevap(q); kutu.classList.add('hatali');
       const w = yazilan.find(w => (e.ipuclari || {})[w]);
       mino(`#${e.id}Mino`, w ? e.ipuclari[w] : e.ipucu, 'dur');
-      setTimeout(() => { cumle.length = 0; kutu.classList.remove('hatali'); ciz(); }, 1300);
+      beklet = setTimeout(sifirla, 1300);
     };
     ciz();
   }

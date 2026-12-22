@@ -638,6 +638,80 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 @keyframes kaydirZipla{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){ .kaydir-ipucu{animation:none} }
 /* kutu_kaydir.py son */
+/*GB-K2*/
+/* 1) Hazırlık: seçim yapılınca kart uzamasın */
+.giris-kart:has(.tahmin-buyuk .secili) .giris-bilgi,
+.giris-kart:has(.tahmin-buyuk .secili) .hazirlik-rozet,
+.giris-kart:has(.tahmin-buyuk .secili) .tahmin-cevap{display:none}
+/* 2) Okuma alanı araç çubuğu (A−/A+ ve harf aralığı) */
+.okuma-arac{display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin:0 0 6px}
+.okuma-arac .arac{display:flex!important}
+.okuma-arac .arac button{height:30px; min-width:32px}
+.okuma-arac .kademe{display:inline-flex; gap:3px}
+/* 4) Sonuç düğmeleri */
+.sonuc-tus{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:12px}
+.sonuc-tus .dugme{flex:0 1 auto; min-height:46px; padding:0 22px}
+.dugme.beyaz{background:#fff; border:3px solid var(--cizgi); color:var(--mavi-k); box-shadow:0 4px 0 var(--cizgi)}
+.analiz{margin:10px auto 0; width:min(640px,100%); text-align:left; display:grid; gap:6px; max-height:34vh; overflow:auto}
+.analiz[hidden]{display:none}
+.analiz h3{margin:0; font:800 clamp(15px,2.4vh,18px) var(--baslik); color:var(--mavi-k)}
+.analiz ul{margin:0; padding:0; list-style:none; display:grid; gap:4px}
+.analiz li{padding:6px 12px; border-radius:12px; background:#fff; border:2px solid var(--cizgi); font:700 clamp(13px,2vh,16px)/1.3 var(--okuma)}
+.analiz li.iyi{border-color:#9bd7aa; background:#f1fbf3}
+.analiz li.bak{border-color:#f6d27a; background:#fff8e6}
+@media (max-height:560px){ .sonuc-tus{margin-top:6px} .sonuc-tus .dugme{min-height:38px; font-size:15px; padding:0 14px} }
+/*GB-SEFFAF8*/
+/* 22.12.2026 Ben: masaustu okuma = K2 "Dinleyin" sahnesi gibi: resim tum alan, metin altta yari saydam beyaz altyazi kutusunda,
+   paragraflar sayfalara bolunur, oklarla ileri/geri (GB-GEZGIN). Telefon/tablet duzeni (yatay_kisa, dokunmatik) kendi kurallarini kullanir. */
+.oku-sag{background:rgba(255,253,247,.84)!important}
+@media (min-width:700px) and (min-height:501px) and (min-aspect-ratio:1/1) and (hover:hover){
+  .oku-izgara{display:block; position:relative; border-radius:22px; overflow:hidden; border:4px solid #fff; box-shadow:0 0 0 3px var(--cizgi), 0 12px 24px -14px rgba(90,50,20,.5)}
+  .oku-resim{position:absolute; inset:0; border:0; border-radius:0; box-shadow:none}
+  .oku-resim img{width:100%; height:100%; object-fit:cover; object-position:center}
+  .oku-sag{position:absolute!important; inset:0; z-index:1; margin:0!important; width:auto!important; height:auto!important; max-height:none!important;
+    background:transparent!important; border:0!important; box-shadow:none!important; display:flex!important; flex-direction:column; gap:8px; padding:14px 18px 14px!important; pointer-events:none}
+  html.gz-tam .oku-sag{padding-bottom:20px!important}
+  .oku-sag>*{pointer-events:auto}
+  .oku-sag .baslik-satir{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:none}
+  .oku-sag .bolum-baslik{font-size:clamp(16px,2.4vh,21px); margin:0; padding:5px 16px; border-radius:999px; background:rgba(255,253,247,.9); box-shadow:0 4px 14px -6px rgba(40,25,10,.45)}
+  .oku-sag .okuma-arac{margin:0; align-self:flex-end; flex:none}
+  .oku-sag .satirlar{margin-top:auto!important; flex:none!important; align-self:center; width:min(1080px,86%); height:auto!important; max-height:none!important; overflow:visible!important;
+    background:rgba(255,253,247,.7)!important; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:0!important; border-radius:22px; padding:14px 28px!important;
+    box-shadow:0 12px 30px -12px rgba(40,25,10,.55); text-align:center; -webkit-mask-image:none!important; mask-image:none!important;
+    font-size:calc(clamp(19px,2.6vh,27px) + var(--yazi,0) * 2px)!important; line-height:1.7}
+  .oku-sag .satirlar p{margin:0 0 .25em}
+  .oku-sag .satirlar>.gz-gizli{display:none!important}
+  .oku-sag .gz-sira{margin-top:auto; display:flex; align-items:center; justify-content:center; gap:14px; flex:none}
+  .oku-sag .gz-sira .satirlar{margin-top:0!important; width:min(1000px,78%)}
+  .oku-sag .gz-sira>button{flex:none; width:50px; height:50px; padding:0 0 3px; border-radius:50%; border:0; background:rgba(255,253,247,.86);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#c2611a; font:700 34px/1 system-ui; box-shadow:0 8px 20px -8px rgba(40,25,10,.55); cursor:pointer; transition:transform .15s, opacity .2s}
+  .oku-sag .gz-sira>button:hover:not(:disabled){transform:scale(1.08)}
+  .oku-sag .gz-sira>button:disabled{opacity:0; pointer-events:none}
+  .oku-sag .gz-oklar{align-self:center; margin:0; gap:0}
+  .oku-sag .gz-oklar span{display:flex; gap:6px; min-width:0; padding:0}
+  .oku-sag .gz-oklar span i{width:8px; height:8px; border-radius:4px; background:rgba(255,253,247,.75); box-shadow:0 1px 3px rgba(40,25,10,.4); transition:width .2s}
+  .oku-sag .gz-oklar span i.on{width:24px; background:#e8711a}
+  /* okurken tam ekran: üst çubuk ve ray gizli; panel değişince (oyunlar) eski düzen döner (GB-GEZGIN 'gz-tam') */
+  html.gz-tam body{padding:0!important}
+  html.gz-tam .kabuk{grid-template-rows:1fr!important; border:0!important; border-radius:0!important; margin:0!important; max-width:none!important; width:100%!important; height:100%!important; box-shadow:none!important}
+  html.gz-tam .ust, html.gz-tam .ray{display:none!important}
+  html.gz-tam .ana{grid-template-columns:minmax(0,1fr)!important; height:100%}
+  html.gz-tam .govde{padding:0!important}
+  html.gz-tam .oku-izgara{border:0!important; border-radius:0!important; box-shadow:none!important}
+  .oku-sag #okudum{align-self:center; width:auto!important; flex:none; padding:9px 26px!important; font-size:15px!important; border-radius:999px!important; min-height:0!important}
+}
+/*GB-GEZGIN3*/
+/* 22.12.2026 Ben: okuma bolumunde ileri/geri oklar; 'Okudum, oyuna gec' metnin sonuna bir kez ulasilinca belirir; okundu bilgisi olay olarak gider */
+.gz-oklar{display:flex; align-items:center; justify-content:center; gap:16px; flex:none; margin:2px 0}
+.gz-oklar[hidden]{display:none}
+.gz-oklar button{width:56px; height:42px; padding:0; border-radius:16px; border:2px solid #ecdcc2; background:#fff; color:#b4570f; font:800 26px/1 system-ui; box-shadow:0 3px 0 #ecdcc2; cursor:pointer}
+.gz-oklar button:active:not(:disabled){transform:translateY(2px); box-shadow:0 1px 0 #ecdcc2}
+.gz-oklar button:disabled{opacity:.3; box-shadow:none; cursor:default}
+.gz-oklar span{min-width:56px; text-align:center; font:800 15px system-ui; color:#8a6a4a}
+#okudum[hidden]{display:none!important}
+#okudum.gz-belirdi{animation:gzPop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gzPop{0%{transform:scale(.8); opacity:0}100%{transform:scale(1); opacity:1}}
+@media (prefers-reduced-motion:reduce){#okudum.gz-belirdi{animation:none}}
 </style>
 <!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
 (function(){try{var us=/_us\.html$/.test(location.pathname),s=localStorage.getItem('readmino_yazim');
@@ -669,15 +743,8 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
         <button type="button" data-yazim="us" aria-pressed="true" title="American spelling (color, favorite)">US</button>
       </div>
       <!-- yazim_us.py son --><span class="damla" id="damla" title="Your drops">💧 <b id="damlaSay">0</b>&nbsp;/&nbsp;<span id="damlaMaks">20</span></span>
-      <div class="arac" role="group" aria-label="Text size">
-        <button type="button" id="kucult" aria-label="Smaller text">A−</button>
-        <button type="button" id="buyut" aria-label="Bigger text">A+</button>
-      </div>
-      <div class="arac" role="group" aria-label="Letter spacing">
-        <button type="button" id="harfAzalt" aria-label="Less letter spacing"><span class="harf-ikon">→←</span></button>
-        <span class="kademe" id="harfKademe" title="Letter spacing"><i></i><i></i><i></i><i></i><i></i></span>
-        <button type="button" id="harfArttir" aria-label="More letter spacing"><span class="harf-ikon">←→</span></button>
-      </div>
+      
+      
       <div class="arac" style="display:none">
         <button type="button" class="ses-btn" id="sesBtn" aria-pressed="true" aria-label="Sound on/off">🔊</button>
       </div>
@@ -769,6 +836,14 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no">28.</span> İlker Speaks</h1>
               <div class="dinle-kutu"><button type="button" class="dinle-btn" id="dinleBtn" aria-pressed="false"><i>▶</i><span>Listen</span></button><div class="hiz" id="hiz" role="group" aria-label="Reading speed"><button type="button" data-hiz="0.5">Slow</button><button type="button" data-hiz="1">Normal</button><button type="button" data-hiz="1.25">Fast</button></div></div>
             </div>
+            <div class="okuma-arac"><div class="arac" role="group" aria-label="Text size">
+        <button type="button" id="kucult" aria-label="Smaller text">A−</button>
+        <button type="button" id="buyut" aria-label="Bigger text">A+</button>
+      </div><div class="arac" role="group" aria-label="Letter spacing">
+        <button type="button" id="harfAzalt" aria-label="Less letter spacing"><span class="harf-ikon">→←</span></button>
+        <span class="kademe" id="harfKademe" title="Letter spacing"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" id="harfArttir" aria-label="More letter spacing"><span class="harf-ikon">←→</span></button>
+      </div></div>
             <div class="satirlar" id="satirlar">
               <p>İlker thought for a minute. “Last week, I answered a message with only ‘OK’. But I wasn’t OK.</p>
               <p>I was silent, so everyone thought there was no problem. But silence often means ‘Ask me again.’”</p>
@@ -870,6 +945,11 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
           <p class="okuma-ozet" id="okumaOzet" hidden></p>
           <div class="skor"><b id="skorSay">0</b><span>/ 20 drops 💧</span></div>
           <div class="ozet" id="ozet"></div>
+          <div class="analiz" id="analizKutu" hidden></div>
+          <div class="sonuc-tus">
+            <button type="button" class="dugme turuncu" id="sonrakiAdim">Next step →</button>
+            <button type="button" class="dugme beyaz" id="analizEt">📊 Analyze</button>
+          </div>
           <!-- CTF ŞİFRE --><div class="ctf-sifre"><p>Your code:</p><span class="sifre-kod">readmino</span><p>Type this code in the “Enter the code” box on Readmino.</p></div><!-- /CTF ŞİFRE -->
         </div>
       </section>
@@ -1446,9 +1526,18 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
     ciz();
   }
 
+  function ikiliSira(L) {   // satırlar her açılışta karışık; 0101/1010 gibi dönüşümlü dizi ve 3'lü seri olmaz
+    const a = L.map((s, i) => [s, i]);
+    const kar = x => { x = x.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    const donusumlu = x => x.length >= 4 && x.every((v, i) => !i || v[0].c !== x[i - 1][0].c);
+    const seri3 = x => x.some((v, i) => i > 1 && v[0].c === x[i - 1][0].c && v[0].c === x[i - 2][0].c);
+    let b = kar(a);
+    for (let t = 0; t < 80 && (donusumlu(b) || seri3(b)); t++) b = kar(a);
+    return b;
+  }
   function ikiliKur(e) {
     let kalan = e.satirlar.length;
-    $(`#${e.id}Liste`).innerHTML = e.satirlar.map((s, i) => `
+    $(`#${e.id}Liste`).innerHTML = ikiliSira(e.satirlar).map(([s, i]) => `
       <div class="dy" data-s="${i}"><p>${s.t}</p><span class="haklar"></span>
         <div class="dy-tus">${e.etiketler.map((l, c) => `<button type="button" data-c="${c}"><span class="em">${l[0]}</span><span class="yz">${l[1]}</span></button>`).join('')}</div>
       </div>`).join('');
@@ -1644,7 +1733,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
       kutu.appendChild(s);
     });
     // Result to the outside: the parent page (Readmino / CTF) can listen; also kept in the browser.
-    const sonuc = { tip: 'readmino:adim-bitti', kitap: 'before_send', adim: ADIM, damla: toplam, maks: MAKS,
+    const sonuc = { okuma: (window.__okumaDurum ? window.__okumaDurum() : null), tip: 'readmino:adim-bitti', kitap: 'before_send', adim: ADIM, damla: toplam, maks: MAKS,
       deneme: KAYIT.reduce((a, x) => a + x.deneme, 0), sorular: KAYIT, tahmin: TAHMIN, dinleme: DINLEME, okuma: OKUMA.veri,
       olaylar: [
         { madde: 'giris.tahmin', kodlar: CONFIG.giris_kodlar, uygulama: 'U2', kanit: 'davranis', deger: TAHMIN },
@@ -1691,6 +1780,133 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
   addEventListener('resize', window.kutuIpucu); window.kutuIpucu();
 })();
 /* kutu_kaydir.py son */</script>
+<script>/*GB-GEZGIN-JS7*/
+(() => {
+  const kutu = document.querySelector('#satirlar'), dugme = document.querySelector('#okudum');
+  if (!kutu || !dugme) return;
+  const ADIM = parseInt((location.pathname.match(/step_(\d+)/) || [])[1], 10) || 0, ANAHTAR = 'readmino_okuma_before_send_' + ADIM;
+  const t0 = Date.now(); let tamam = false, bolum = 1, gonderildi = false, gorundu = 0;
+  try { tamam = sessionStorage.getItem(ANAHTAR) === '1'; } catch (e) {}
+  const bar = document.createElement('div'); bar.className = 'gz-oklar'; bar.hidden = true;
+  bar.innerHTML = '<button type="button" aria-label="Previous part">‹</button><span></span><button type="button" aria-label="Next part">›</button>';
+  dugme.before(bar);
+  const [geri, no, ileri] = [bar.children[0], bar.children[1], bar.children[2]];
+  dugme.hidden = !tamam;
+  // Masaüstü altyazı sahnesi (GB-SEFFAF5 ile aynı sorgu): paragraflar sayfalara bölünür, kutu yalnız o sayfayı gösterir.
+  const ALTYAZI = matchMedia('(min-width:700px) and (min-height:501px) and (min-aspect-ratio:1/1) and (hover:hover)');
+  let sayfalar = [], sayfa = 0, olcu = '', sira = null;
+  function yerlestir(alt) {                                           // altyazıda oklar kutunun iki yanında; diğer düzenlerde alttaki çubukta
+    if (alt && !sira) { sira = document.createElement('div'); sira.className = 'gz-sira'; kutu.before(sira); sira.append(geri, kutu, ileri); }
+    else if (!alt && sira) { sira.before(kutu); bar.prepend(geri); bar.append(ileri); sira.remove(); sira = null; }
+  }
+  const parcalar = () => [...kutu.children];
+  function bol() {                                                    // her sayfa: kutu en çok sahnenin %34'ü kadar yüksek
+    const sahne = kutu.closest('.oku-izgara'); if (!sahne) return;
+    const imza = sahne.clientWidth + 'x' + sahne.clientHeight + '|' + getComputedStyle(kutu).fontSize + '|' + getComputedStyle(document.documentElement).getPropertyValue('--harf');
+    if (imza === olcu && sayfalar.length) return; olcu = imza;
+    const ps = parcalar(); ps.forEach(e => e.classList.remove('gz-gizli'));
+    const tavan = sahne.clientHeight * 0.3;
+    const boy = ps.map(e => e.getBoundingClientRect().height + parseFloat(getComputedStyle(e).marginBottom || 0));
+    const dagit = (hedef, yarim) => { const out = []; let su = [], h = 0;
+      ps.forEach((e, i) => { const y = boy[i]; if (su.length && (yarim ? h + y / 2 > hedef : h + y > hedef)) { out.push(su); su = []; h = 0; } su.push(e); h += y; });
+      if (su.length) out.push(su); return out; };
+    sayfalar = dagit(tavan, false);                                   // kaç sayfa gerektiği
+    if (sayfalar.length > 1) {                                        // aynı sayıda sayfaya eşit boylarda dağıt (son sayfada tek satır kalmasın)
+      const toplam = boy.reduce((a, b) => a + b, 0), es = dagit(toplam / sayfalar.length, true);
+      const sigar = es.every(g => g.reduce((a, e) => a + boy[ps.indexOf(e)], 0) <= tavan * 1.08);
+      if (es.length === sayfalar.length && sigar) sayfalar = es;
+    }
+    sayfa = Math.min(sayfa, sayfalar.length - 1); goster();
+  }
+  function goster() {
+    parcalar().forEach(e => e.classList.add('gz-gizli')); (sayfalar[sayfa] || []).forEach(e => e.classList.remove('gz-gizli'));
+    const top = sayfalar.length; bolum = sayfa + 1;
+    no.innerHTML = Array.from({ length: top }, (_, i) => '<i class="' + (i === sayfa ? 'on' : '') + '"></i>').join('');
+    no.setAttribute('aria-label', bolum + ' / ' + top);
+    geri.disabled = sayfa === 0; ileri.disabled = sayfa >= top - 1; bar.hidden = top < 2;
+    if (sayfa >= top - 1 && Date.now() - gorundu > 1200) ulasti();
+  }
+  const adim = () => Math.max(60, kutu.clientHeight * 0.85);
+  geri.onclick = () => { if (ALTYAZI.matches) { if (sayfa > 0) { sayfa--; goster(); } } else kutu.scrollBy({ top: -adim(), behavior: 'smooth' }); };
+  ileri.onclick = () => { if (ALTYAZI.matches) { if (sayfa < sayfalar.length - 1) { sayfa++; goster(); } } else kutu.scrollBy({ top: adim(), behavior: 'smooth' }); };
+  function bildir() {
+    const d = { tip: 'readmino:okuma-tamam', kitap: 'before_send', adim: ADIM, sure_sn: Math.round((Date.now() - t0) / 1000), bolum: bolum };
+    try { if (window.parent !== window) window.parent.postMessage(d, '*'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('readmino:okuma-tamam', { detail: d }));
+  }
+  function ulasti() {
+    if (!tamam) { tamam = true; try { sessionStorage.setItem(ANAHTAR, '1'); } catch (e) {} }
+    if (dugme.hidden) { dugme.hidden = false; dugme.classList.add('gz-belirdi'); }
+    if (!gonderildi) { gonderildi = true; bildir(); }
+  }
+  function olc() {
+    if (!kutu.offsetParent) { gorundu = 0; document.documentElement.classList.remove('gz-tam'); return; }  // okuma paneli açık değilse bakma
+    if (!gorundu) gorundu = Date.now();
+    document.documentElement.classList.toggle('gz-tam', ALTYAZI.matches && !!kutu.offsetParent);
+    yerlestir(ALTYAZI.matches);
+    if (ALTYAZI.matches) {
+      bol();
+      const su = kutu.querySelector('.su');                             // dinlerken okunan kelime başka sayfadaysa oraya geç
+      if (su) { const i = sayfalar.findIndex(s => s.some(e => e.contains(su))); if (i >= 0 && i !== sayfa) { sayfa = i; goster(); } }
+      if (sayfa >= sayfalar.length - 1 && Date.now() - gorundu > 1200) ulasti();
+      return;
+    }
+    if (sayfalar.length) { parcalar().forEach(e => e.classList.remove('gz-gizli')); sayfalar = []; olcu = ''; }
+    const yk = document.querySelector('.yk-sayfalar'), sayfali = yk && !yk.hidden;
+    if (sayfali) {                                                    // yatay/dokunmatik düzen: sayfa okları kendi çubuğunda
+      bar.hidden = true; bolum = parseInt(yk.children[1].textContent, 10) || 1;
+      if (yk.children[2].disabled) ulasti();
+      return;
+    }
+    const max = kutu.scrollHeight - kutu.clientHeight;
+    if (max <= 6) {
+      bar.hidden = false; bolum = 1; no.textContent = '1 / 1'; geri.disabled = ileri.disabled = true;
+      if (Date.now() - gorundu > 1200) ulasti(); return;
+    }
+    const top = Math.ceil(max / adim()) + 1, su = kutu.scrollTop >= max - 8 ? top : Math.min(top - 1, Math.round(kutu.scrollTop / adim()) + 1);
+    bar.hidden = false; bolum = su; no.textContent = su + ' / ' + top;
+    geri.disabled = kutu.scrollTop <= 4; ileri.disabled = kutu.scrollTop >= max - 4;
+    if (kutu.scrollTop >= max - 8) ulasti();
+  }
+  kutu.addEventListener('scroll', olc, { passive: true });
+  addEventListener('resize', olc);
+  if (window.ResizeObserver) new ResizeObserver(olc).observe(kutu.closest('.oku-izgara') || kutu);
+  setInterval(olc, 400); olc();
+  window.__okumaDurum = () => ({ tamam: tamam, sure_sn: Math.round((Date.now() - t0) / 1000), bolum: bolum });
+})();
+</script>
+<script>/*GB-K2-JS*/
+(function () {
+  const R = document.querySelector('.adim-rozet'), m = R && R.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+  if (!m) return;
+  const N = +m[1], T = +m[2], $ = s => document.querySelector(s);
+  let son = null;
+  document.addEventListener('readmino:adim-bitti', e => { son = e.detail; });
+  const kutu = $('#analizKutu'), ozet = $('#ozet'), bA = $('#analizEt'), bS = $('#sonrakiAdim');
+  if (!kutu || !bA || !bS) return;
+  const esc = t => String(t).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  if (N >= T) bS.textContent = 'Back to the trail →';
+  bA.onclick = () => {
+    const ac = kutu.hidden;
+    if (ac) {
+      const k = (son && son.sorular) || [];
+      const iyi = k.filter(x => x.deneme <= 1), bak = k.filter(x => x.deneme > 1);
+      kutu.innerHTML = (iyi.length ? `<h3>Right the first time (${iyi.length})</h3><ul>${iyi.map(x => `<li class="iyi">✅ ${esc(x.soru)}</li>`).join('')}</ul>` : '')
+        + (bak.length ? `<h3>Worth another look (${bak.length})</h3><ul>${bak.map(x => `<li class="bak">🔁 ${esc(x.soru)} · ${x.deneme} tries</li>`).join('')}</ul>` : '<h3>You got them all right the first time!</h3>');
+    }
+    kutu.hidden = !ac; if (ozet) ozet.hidden = ac;
+    bA.textContent = ac ? '↩ Back to the summary' : '📊 Analyze';
+  };
+  bS.onclick = () => {
+    const ileti = { tip: 'readmino:sonraki-adim', kitap: 'before_send', adim: N, sonraki: N < T ? N + 1 : null };
+    let ust = false;
+    try { if (window.parent !== window) { window.parent.postMessage(ileti, '*'); ust = true; } } catch (e) {}
+    document.dispatchEvent(new CustomEvent('readmino:sonraki-adim', { detail: ileti }));
+    // If the parent page does not move on within 0.6 s, the page opens the next step itself.
+    if (N < T) setTimeout(() => { location.href = 'step_' + String(N + 1).padStart(2, '0') + '.html'; }, ust ? 600 : 0);
+  };
+})();
+</script>
 <!-- yazim_us.py --><script>/* yazim_us.py */
 document.querySelectorAll('.arac.yazim button').forEach(function(b){b.addEventListener('click',function(){
   var v=b.dataset.yazim, us=/_us\.html$/.test(location.pathname);

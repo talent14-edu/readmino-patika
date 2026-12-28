@@ -646,9 +646,9 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 /* 22.12.2026 Ben: masaustu okuma = K2 "Dinleyin" sahnesi gibi: resim tum alan, metin altta yari saydam beyaz altyazi kutusunda,
    paragraflar sayfalara bolunur, oklarla ileri/geri (GB-GEZGIN). Telefon/tablet duzeni (yatay_kisa, dokunmatik) kendi kurallarini kullanir. */
 .oku-sag{background:rgba(255,253,247,.84)!important}
-@media (min-width:700px) and (min-height:501px) and (min-aspect-ratio:1/1) and (hover:hover){
+@media (min-width:700px) and (min-height:501px){
   .oku-izgara{display:block; position:relative; border-radius:22px; overflow:hidden; border:4px solid #fff; box-shadow:0 0 0 3px var(--cizgi), 0 12px 24px -14px rgba(90,50,20,.5)}
-  .oku-resim{position:absolute; inset:0; border:0; border-radius:0; box-shadow:none}
+  .oku-resim{position:absolute; inset:0; height:auto; opacity:1; filter:none; border:0; border-radius:0; box-shadow:none}
   .oku-resim img{width:100%; height:100%; object-fit:cover; object-position:center}
   .oku-sag{position:absolute!important; inset:0; z-index:1; margin:0!important; width:auto!important; height:auto!important; max-height:none!important;
     background:transparent!important; border:0!important; box-shadow:none!important; display:flex!important; flex-direction:column; gap:8px; padding:14px 18px 14px!important; pointer-events:none}
@@ -657,7 +657,7 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   .oku-sag .baslik-satir{display:flex; align-items:center; justify-content:space-between; gap:10px; flex:none}
   .oku-sag .bolum-baslik{font-size:clamp(16px,2.4vh,21px); margin:0; padding:5px 16px; border-radius:999px; background:rgba(255,253,247,.9); box-shadow:0 4px 14px -6px rgba(40,25,10,.45)}
   .oku-sag .okuma-arac{margin:0; align-self:flex-end; flex:none}
-  .oku-sag .satirlar{margin-top:auto!important; flex:none!important; align-self:center; width:min(1080px,86%); height:auto!important; max-height:none!important; overflow:visible!important;
+  .oku-sag .satirlar{--yk-kapali:1; columns:auto!important; margin-top:auto!important; flex:none!important; align-self:center; width:min(1080px,86%); height:auto!important; max-height:none!important; overflow:visible!important;
     background:rgba(255,253,247,.7)!important; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:0!important; border-radius:22px; padding:14px 28px!important;
     box-shadow:0 12px 30px -12px rgba(40,25,10,.55); text-align:center; -webkit-mask-image:none!important; mask-image:none!important;
     font-size:calc(clamp(19px,2.6vh,27px) + var(--yazi,0) * 2px)!important; line-height:1.7}
@@ -682,6 +682,22 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
   html.gz-tam .oku-izgara{border:0!important; border-radius:0!important; box-shadow:none!important}
   .oku-sag #okudum{align-self:center; width:auto!important; flex:none; padding:9px 26px!important; font-size:15px!important; border-radius:999px!important; min-height:0!important}
 }
+/*GB-TABLET1*/
+@media (min-width:700px) and (min-height:501px) and (hover:none) and (pointer:coarse){
+  .oku-sag .satirlar{font-size:calc(clamp(21px,2.8vh,30px) + var(--yazi,0) * 2px)!important; line-height:1.6}
+  .oku-sag .okuma-arac .arac button{height:40px; min-width:42px}
+  .oku-sag #okudum{min-height:48px!important; font-size:18px!important}
+  /* Siz okuyun: sayfalanmaz; tamamı sığsın, sığmazsa kutu kendi içinde kaysın, düğmeler ekranda kalsın */
+  .oku-sag #satirlarSen{flex:0 1 auto!important; min-height:0; overflow-y:auto!important; width:min(1080px,94%); padding:10px 22px!important; line-height:1.5; font-size:calc(clamp(19px,2.1vh,25px) + var(--yazi,0) * 2px)!important}
+}
+@media (min-width:700px) and (min-height:501px) and (max-aspect-ratio:1/1){
+  .oku-izgara{background:#f6ead6}
+  .oku-resim{bottom:auto; height:64%}
+  .oku-sag .satirlar{background:rgba(255,253,247,.94)!important}
+  .oku-sag .gz-sira .satirlar{width:auto!important; flex:1 1 0!important; min-width:0}
+  .oku-sag .gz-oklar span i{background:#d9c3a0}
+  .oku-sag .gz-oklar span i.on{background:#e8711a}
+}
 /*GB-GEZGIN3*/
 /* 22.12.2026 Ben: okuma bolumunde ileri/geri oklar; 'Okudum, oyuna gec' metnin sonuna bir kez ulasilinca belirir; okundu bilgisi olay olarak gider */
 .gz-oklar{display:flex; align-items:center; justify-content:center; gap:16px; flex:none; margin:2px 0}
@@ -694,6 +710,18 @@ html[data-sinif="1"] .dy p,html[data-sinif="2"] .dy p,html[data-sinif="1"] .cekm
 #okudum.gz-belirdi{animation:gzPop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes gzPop{0%{transform:scale(.8); opacity:0}100%{transform:scale(1); opacity:1}}
 @media (prefers-reduced-motion:reduce){#okudum.gz-belirdi{animation:none}}
+/*GB-TABLET-GIRIS1*/
+@media (min-width:700px) and (min-height:501px) and (min-aspect-ratio:1/1) and (hover:none) and (pointer:coarse){
+  .hazirlik-rozet{display:none}
+  .giris-kart{width:min(52%,560px); max-height:96%; gap:clamp(6px,1.2vh,10px); padding:clamp(10px,1.8vh,18px) 22px}
+  .giris-kart h2{font-size:clamp(20px,3.3vh,28px)}
+  .giris-bilgi{padding:6px 12px}
+  .giris-bilgi p{font-size:15px; line-height:1.3; margin:0}
+  .giris-kart .giris-soru{font-size:clamp(17px,2.7vh,22px)}
+  .tahmin-buyuk{gap:clamp(6px,1.1vh,10px)}
+  .tahmin-buyuk button{min-height:0; padding:clamp(4px,.8vh,8px) 12px clamp(4px,.8vh,8px) 8px; font-size:clamp(17px,2.5vh,20px)}
+  .tahmin-buyuk button i{width:40px; height:40px}
+}
 </style>
 <!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
 (function(){try{var us=/_us\.html$/.test(location.pathname),s=localStorage.getItem('readmino_yazim');
@@ -1698,7 +1726,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
   const [geri, no, ileri] = [bar.children[0], bar.children[1], bar.children[2]];
   dugme.hidden = !tamam;
   // Masaüstü altyazı sahnesi (GB-SEFFAF5 ile aynı sorgu): paragraflar sayfalara bölünür, kutu yalnız o sayfayı gösterir.
-  const ALTYAZI = matchMedia('(min-width:700px) and (min-height:501px) and (min-aspect-ratio:1/1) and (hover:hover)');
+  const ALTYAZI = matchMedia('(min-width:700px) and (min-height:501px)');
   let sayfalar = [], sayfa = 0, olcu = '', sira = null;
   function yerlestir(alt) {                                           // altyazıda oklar kutunun iki yanında; diğer düzenlerde alttaki çubukta
     if (alt && !sira) { sira = document.createElement('div'); sira.className = 'gz-sira'; kutu.before(sira); sira.append(geri, kutu, ileri); }

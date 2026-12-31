@@ -798,18 +798,20 @@ html.ktp-tam .ana{grid-template-columns:minmax(0,1fr)!important; grid-template-r
 
 /*KITAP-OKUYUCU-ILK*/
 .ktp-ilk .ktp-kitap{grid-template-columns:none!important; grid-template-rows:none!important; position:relative; background:#2b2620}
-.ktp-ilk .ktp-sol{position:absolute; inset:0}
-.ktp-ilk .ktp-sol img{object-fit:cover}
+.ktp-ilk .ktp-sol{position:absolute; inset:0; overflow:hidden}
+.ktp-ilk .ktp-sol::before{content:''; position:absolute; inset:-30px; background:var(--ktp-bg) center/cover no-repeat; filter:blur(22px) brightness(.8)}
+.ktp-ilk .ktp-sol img{object-fit:cover}   /* Ben 31.12: kenarda boşluk olmasın (contain + bulanık yan şerit reddedildi) ve baş kesilmesin
+   (ilk sürümde Red Box'ta üst kesiliyordu): tam kaplar, kırpma yukarıdan az alttan çok (object-position JS'te, varsayılan 50% 45% — yeni geniş-güvenli resimler simetrik bantlı;
+   sayfaya özel metin_en.json "odak": "40% 15%"). Genişlik sınırı denendi: telefonda yine yan boşluk açtı, kaldırıldı. */
 .ktp-ilk .ktp-sag{position:absolute; left:50%; bottom:clamp(10px,3.5%,28px); transform:translateX(-50%); width:max-content; min-width:min(46%,360px); max-width:min(88%,820px); max-height:42%;
   border:0!important; border-radius:20px; background:rgba(255,255,255,.93); box-shadow:0 6px 22px -8px rgba(30,20,10,.55);
   padding:clamp(10px,1.8vh,18px) clamp(14px,2.2vw,28px); gap:4px; text-align:center; align-items:center}
-.ktp-ilk .ktp-baslik{font-size:clamp(15px,2.4vh,21px)}
+.ktp-ilk .ktp-baslik{display:none!important}   /* Ben 31.12: "10. It Is Dad!" gibi numara + başlık kutuda yok; sesli okumada da başlık okunmaz (ses/ başlıksız) */
 .ktp-ilk .ktp-metin{flex:0 1 auto; width:100%}
 .ktp-ilk .ktp-metin p{margin:0 0 .3em}
 @media (orientation:portrait){   /* dikeyde resim yatay oranını korur, ortada durur; kutu resmin altına biner */
   .ktp-ilk .ktp-kitap{align-self:center; margin:auto 0; width:100%; height:auto; aspect-ratio:3/2; max-height:100%}
   .ktp-ilk .ktp-sag{max-width:94%; max-height:55%; bottom:8px; padding:8px 14px}
-  .ktp-ilk .ktp-baslik{font-size:15px}
 }
 </style>
 <!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
@@ -858,7 +860,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
       <!-- GİRİŞ / HAZIRLIK (soru değil, puan yok) -->
       <section class="panel" id="p-giris">
         <div class="giris-sahne">
-          <img class="giris-bg" src="img/s01.webp?v=f162f291" alt="The Red Box cover scene">
+          <img class="giris-bg" src="img/s01.webp?v=5f0a52a3" alt="The Red Box cover scene">
           <div class="giris-kart">
             <span class="hazirlik-rozet">📖 Read it all</span>
             <img class="ktp-kapak" src="img/kapak.webp?v=b2143ddc" alt="Cover of The Red Box">
@@ -872,7 +874,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
       <!-- OKU (anlatıcı + kelime takibi) -->
       <div id="p-eskioku" hidden>
         <div class="oku-izgara">
-          <div class="oku-resim"><img src="img/s01.webp?v=f162f291" alt="Read the Book scene"></div>
+          <div class="oku-resim"><img src="img/s01.webp?v=5f0a52a3" alt="Read the Book scene"></div>
           <div class="oku-sag">
             <div class="baslik-satir">
               <h1 class="bolum-baslik" id="bolumBaslik"><span class="no"></span> Read the Book</h1>
@@ -1020,13 +1022,13 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
           <path d="M42 30 C 80 90, 80 110, 58 140 S 20 220, 42 250 S 80 330, 58 360 S 30 440, 42 470" stroke="#e2c7a6" stroke-dasharray="2 12"/>
           <path id="rayDolu" d="M42 30 C 80 90, 80 110, 58 140 S 20 220, 42 250 S 80 330, 58 360 S 30 440, 42 470" stroke="#3fa45b" pathLength="100" stroke-dasharray="0 100" style="transition:stroke-dasharray .8s ease"/>
         </svg>
-        <button type="button" class="istasyon" data-git="giris"><span class="tas"><img src="img/step01/ikon01_1.webp?v=687d1e35" alt=""></span><span>Get ready</span></button>
-        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step01/ikon01_2.webp?v=fb3f372b" alt=""></span><span>Read</span></button>
-        <button type="button" class="istasyon" data-git="e1" disabled><span class="tas"><img src="img/step01/ikon01_4.webp?v=b00152a6" alt=""></span><span>Colours</span></button>
-        <button type="button" class="istasyon" data-git="e2" disabled><span class="tas"><img src="img/step01/ikon01_5.webp?v=a0286f3c" alt=""></span><span>Who can hop</span></button>
-        <button type="button" class="istasyon" data-git="e3" disabled><span class="tas"><img src="img/step01/ikon01_6.webp?v=edd0b660" alt=""></span><span>The box</span></button>
-        <button type="button" class="istasyon" data-git="e4" disabled><span class="tas"><img src="img/step01/ikon01_7.webp?v=c8c88788" alt=""></span><span>Story order</span></button>
-        <button type="button" class="istasyon" data-git="sonuc" disabled><span class="tas"><img src="img/step01/ikon01_3.webp?v=14874848" alt=""></span><span>Finish</span></button>
+        <button type="button" class="istasyon" data-git="giris"><span class="tas"><img src="img/step01/ikon01_1.webp?v=d18cf783" alt=""></span><span>Get ready</span></button>
+        <button type="button" class="istasyon" data-git="oku" disabled><span class="tas"><img src="img/step01/ikon01_2.webp?v=ebe376ba" alt=""></span><span>Read</span></button>
+        <button type="button" class="istasyon" data-git="e1" disabled><span class="tas"><img src="img/step01/ikon01_4.webp?v=d85e1ed3" alt=""></span><span>Colours</span></button>
+        <button type="button" class="istasyon" data-git="e2" disabled><span class="tas"><img src="img/step01/ikon01_5.webp?v=18c41619" alt=""></span><span>Who can hop</span></button>
+        <button type="button" class="istasyon" data-git="e3" disabled><span class="tas"><img src="img/step01/ikon01_6.webp?v=4a9f3741" alt=""></span><span>The box</span></button>
+        <button type="button" class="istasyon" data-git="e4" disabled><span class="tas"><img src="img/step01/ikon01_7.webp?v=5e1e559b" alt=""></span><span>Story order</span></button>
+        <button type="button" class="istasyon" data-git="sonuc" disabled><span class="tas"><img src="img/step01/ikon01_3.webp?v=2925acd8" alt=""></span><span>Finish</span></button>
       </div>
     </nav>
   </div>
@@ -1731,7 +1733,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
 <script>/*KITAP-OKUYUCU-JS*/
 (() => {
   // Doğrudan oku: sayfa çevrilir, soru yok. Kaldığı sayfa cihazda saklanır; son sayfada "Kitabı bitirdim" sorulara geçirir.
-  const KITAP = [{"b": "A Big Red Box", "g": "s01.webp?v=f162f291", "m": ["Look! A big red box."], "z": [0.02, 0.0, 0.6, 0.92, 1.54, 2.22, 2.94, 3.16, 3.42]}, {"b": "Hop On, Cat!", "g": "s02.webp?v=2c906e38", "m": ["Can the cat hop? Hop on, cat!"], "z": [0.25, 0.89, 1.27, 2.03, 2.39, 2.61, 2.83, 3.33, 3.81, 4.15]}, {"b": "Hop On, Dog!", "g": "s03.webp?v=581c3de9", "m": ["Can the dog hop? Hop on, dog!"], "z": [0.0, 0.46, 0.8, 1.16, 1.78, 1.96, 2.26, 2.84, 3.46, 3.82]}, {"b": "Hop On, Duck!", "g": "s04.webp?v=996b272b", "m": ["Can the duck hop? Hop on, duck!"], "z": [0.0, 0.7, 1.04, 1.36, 2.0, 2.22, 2.38, 3.04, 3.46, 3.86]}, {"b": "Three on the Box", "g": "s05.webp?v=cd128479", "m": ["The cat, the dog, the duck!"], "z": [0.25, 0.57, 0.75, 0.99, 1.35, 1.93, 2.29, 2.71, 3.03, 3.53]}, {"b": "The Box Can Walk", "g": "s06.webp?v=8e989090", "m": ["Oh! The box can walk!"], "z": [0.0, 0.82, 1.06, 1.38, 1.82, 2.62, 3.1, 3.4, 3.76]}, {"b": "Stop, Box!", "g": "s07.webp?v=1a7d76f1", "m": ["Stop, box! Stop, red box!"], "z": [0.0, 0.7, 1.26, 1.9, 2.5, 3.26, 3.58]}, {"b": "Hop Off!", "g": "s08.webp?v=cca861c3", "m": ["Hop, cat! Hop, dog! Hop, duck!"], "z": [0.25, 0.65, 1.25, 1.65, 2.21, 2.59, 3.07, 3.57]}, {"b": "Who Is Under It?", "g": "s09.webp?v=ae9732ef", "m": ["Is it a big dog? No!"], "z": [0.0, 0.82, 1.12, 1.36, 2.24, 2.3, 2.46, 2.6, 2.8, 3.9]}, {"b": "It Is Dad!", "g": "s10.webp?v=4e007426", "m": ["It is my dad! Hop, Dad, hop!"], "z": [0.0, 0.82, 1.06, 1.92, 2.0, 2.2, 2.42, 3.1, 3.54, 3.92]}];
+  const KITAP = [{"b": "A Big Red Box", "g": "s01.webp?v=5f0a52a3", "m": ["Look! A big red box."], "z": [0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 1.48, 2.24, 3.54]}, {"b": "Hop On, Cat!", "g": "s02.webp?v=69df2fbc", "m": ["Can the cat hop? Hop on, cat!"], "z": [0.0, 0.0, 0.0, 0.0, 1.9, 2.82, 3.5, 5.54, 5.72, 6.54]}, {"b": "Hop On, Dog!", "g": "s03.webp?v=581c3de9", "m": ["Can the dog hop? Hop on, dog!"], "z": [0.0, 0.0, 0.0, 0.0, 0.78, 1.52, 1.9, 4.36, 4.52, 5.36]}, {"b": "Hop On, Duck!", "g": "s04.webp?v=d23f0df9", "m": ["Can the duck hop? Hop on, duck!"], "z": [0.0, 0.0, 0.0, 0.0, 0.78, 1.66, 2.08, 4.4, 4.54, 5.18]}, {"b": "Three on the Box", "g": "s05.webp?v=e4d73b86", "m": ["The cat, the dog, the duck!"], "z": [0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.68, 1.82, 2.96, 3.12]}, {"b": "The Box Can Walk", "g": "s06.webp?v=ea5e560a", "m": ["Oh! The box can walk!"], "z": [0.0, 0.0, 0.0, 0.0, 0.0, 1.3, 1.56, 1.98, 2.86]}, {"b": "Stop, Box!", "g": "s07.webp?v=7f2195a4", "m": ["Stop, box! Stop, red box!"], "z": [0.0, 0.0, 0.0, 0.86, 3.24, 4.08, 4.28]}, {"b": "Hop Off!", "g": "s08.webp?v=fc947989", "m": ["Hop, cat! Hop, dog! Hop, duck!"], "z": [0.0, 0.0, 0.0, 0.82, 3.3, 3.8, 6.16, 7.1]}, {"b": "Who Is Under It?", "g": "s09.webp?v=5c4a1bdf", "m": ["Is it a big dog? No!"], "z": [0.0, 0.0, 0.0, 0.0, 0.0, 0.44, 1.06, 1.54, 2.08, 5.18]}, {"b": "It Is Dad!", "g": "s10.webp?v=5c68f307", "m": ["It is my dad! Hop, Dad, hop!"], "z": [0.0, 0.0, 0.0, 0.0, 0.4, 1.02, 1.72, 3.62, 5.12, 6.92]}];
   const $ = s => document.querySelector(s), N = KITAP.length, ANAHTAR = 'readmino_red_box_direct_sayfa';
   const panel = $('#p-oku'), metin = $('#ktpMetin'), ses = $('#ktpSes'), btn = $('#ktpDinle');
   const oku = () => { try { return Number(localStorage.getItem(ANAHTAR)) || 0; } catch (e) { return 0; } };
@@ -1756,7 +1758,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
     b.textContent = ''; b.append(`${i + 1}. `); let k = sar(b, s.b, 0);
     metin.textContent = ''; s.m.forEach(t => { const p = document.createElement('p'); k = sar(p, t, k); metin.append(p); });
     metin.scrollTop = 0;
-    $('#ktpResim').src = `img/${s.g}`; $('#ktpResim').alt = `${s.b} scene`;
+    $('#ktpResim').src = `img/${s.g}`; $('.ktp-sol').style.setProperty('--ktp-bg', `url('img/${s.g}')`); $('#ktpResim').style.objectPosition = s.o || '50% 45%'; $('#ktpResim').alt = `${s.b} scene`;
     $('#ktpNo').textContent = `${i + 1} / ${N}`; $('#ktpDolu').style.width = `${(i + 1) * 100 / N}%`;
     $('#ktpGeri').disabled = i === 0;
     $('#ktpIleri').textContent = i === N - 1 ? 'I finished the book →' : 'Next page →';

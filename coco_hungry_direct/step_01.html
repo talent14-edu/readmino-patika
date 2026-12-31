@@ -795,6 +795,22 @@ html.ktp-tam .ana{grid-template-columns:minmax(0,1fr)!important; grid-template-r
 }
 @media (max-height:500px){ .ktp-baslik{font-size:18px} .ktp-sag{padding:8px 16px; gap:4px} .ktp-alt .dugme{min-height:36px; padding:4px 14px; font-size:15px} .ktp .dinle-btn{min-height:36px} .ktp-kapak{display:none} }
 @media (prefers-reduced-motion:reduce){ .ktp-yol i{transition:none} }
+
+/*KITAP-OKUYUCU-ILK*/
+.ktp-ilk .ktp-kitap{grid-template-columns:none!important; grid-template-rows:none!important; position:relative; background:#2b2620}
+.ktp-ilk .ktp-sol{position:absolute; inset:0}
+.ktp-ilk .ktp-sol img{object-fit:cover}
+.ktp-ilk .ktp-sag{position:absolute; left:50%; bottom:clamp(10px,3.5%,28px); transform:translateX(-50%); width:max-content; min-width:min(46%,360px); max-width:min(88%,820px); max-height:42%;
+  border:0!important; border-radius:20px; background:rgba(255,255,255,.93); box-shadow:0 6px 22px -8px rgba(30,20,10,.55);
+  padding:clamp(10px,1.8vh,18px) clamp(14px,2.2vw,28px); gap:4px; text-align:center; align-items:center}
+.ktp-ilk .ktp-baslik{font-size:clamp(15px,2.4vh,21px)}
+.ktp-ilk .ktp-metin{flex:0 1 auto; width:100%}
+.ktp-ilk .ktp-metin p{margin:0 0 .3em}
+@media (orientation:portrait){   /* dikeyde resim yatay oranını korur, ortada durur; kutu resmin altına biner */
+  .ktp-ilk .ktp-kitap{align-self:center; margin:auto 0; width:100%; height:auto; aspect-ratio:3/2; max-height:100%}
+  .ktp-ilk .ktp-sag{max-width:94%; max-height:55%; bottom:8px; padding:8px 14px}
+  .ktp-ilk .ktp-baslik{font-size:15px}
+}
 </style>
 <!-- yazim_us.py --><script>/* yazim_us.py: open the step in the spelling the reader chose */
 (function(){try{var us=/_us\.html$/.test(location.pathname),s=localStorage.getItem('readmino_yazim');
@@ -905,7 +921,7 @@ else if(s==='uk'&&us)location.replace(location.pathname.replace(/_us\.html$/,'.h
 
       <!-- DIRECT READING: the whole book -->
       <section class="panel" id="p-oku" hidden>
-        <div class="ktp">
+        <div class="ktp ktp-ilk">
           <div class="ktp-kitap">
             <div class="ktp-sol"><img id="ktpResim" alt=""></div>
             <div class="ktp-sag"><h1 class="ktp-baslik" id="ktpBaslik"></h1><div class="ktp-metin" id="ktpMetin" tabindex="0"></div></div>

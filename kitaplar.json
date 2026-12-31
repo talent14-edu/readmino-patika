@@ -126,5 +126,101 @@
     "seviye": "CEFR B1",
     "kapak": "img/kapak.webp",
     "ozet": "A post with two thousand likes says a man from the town was a hero, so three friends test it with four questions and find a truer story. Read the story and play, step by step."
+  },
+  {
+    "klasor": "red_box_direct",
+    "baslik": "The Red Box",
+    "sinif": "Grade 1",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "What is under the big red box? Read the story and play, step by step."
+  },
+  {
+    "klasor": "coco_hungry_direct",
+    "baslik": "Coco Is Not Hungry",
+    "sinif": "Grade 2",
+    "seviye": "CEFR Pre-A1 → A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "The class has got a new parrot. But why does he not eat? Read the story and play, step by step."
+  },
+  {
+    "klasor": "missing_lunchbox_direct",
+    "baslik": "The Missing Lunchbox",
+    "sinif": "Grade 3",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Mia is hungry, but her lunchbox isn’t on the shelf. Can you follow the clues? Read the story and play, step by step."
+  },
+  {
+    "klasor": "lights_off_direct",
+    "baslik": "Who Turned Off the Lights?",
+    "sinif": "Grade 4",
+    "seviye": "CEFR A1+",
+    "kapak": "img/kapak.webp",
+    "ozet": "Every night at nine, the brightest café on the beach goes dark. Sam and Defne want to know why. Read the story and play, step by step."
+  },
+  {
+    "klasor": "fastest_cart",
+    "baslik": "The Fastest Cart on Hill Street · Measured reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Duru wants speed. Bora wants a good brake. The race is on Saturday, and only one of them is right. Read the story and play, step by step."
+  },
+  {
+    "klasor": "fastest_cart_direct",
+    "baslik": "The Fastest Cart on Hill Street · Direct reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Duru wants speed. Bora wants a good brake. The race is on Saturday, and only one of them is right. Read the story and play, step by step."
+  },
+  {
+    "klasor": "empty_field",
+    "baslik": "The Empty Field · Measured reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR A2+",
+    "kapak": "img/kapak.webp",
+    "ozet": "One empty field, two good ideas and a secret. Mert and Lina tell the same week in two different ways. Read the story and play, step by step."
+  },
+  {
+    "klasor": "empty_field_direct",
+    "baslik": "The Empty Field · Direct reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR A2+",
+    "kapak": "img/kapak.webp",
+    "ozet": "One empty field, two good ideas and a secret. Mert and Lina tell the same week in two different ways. Read the story and play, step by step."
+  },
+  {
+    "klasor": "village_lake",
+    "baslik": "The Village under the Lake · Measured reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "In the driest year for forty years, a drowned village comes back, and so does a family secret. Read the story and play, step by step."
+  },
+  {
+    "klasor": "village_lake_direct",
+    "baslik": "The Village under the Lake · Direct reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "In the driest year for forty years, a drowned village comes back, and so does a family secret. Read the story and play, step by step."
+  },
+  {
+    "klasor": "everything_remember",
+    "baslik": "Everything I Remember · Measured reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1+ / B2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Emir is the most honest person he knows. Read his statement carefully. Read the story and play, step by step."
+  },
+  {
+    "klasor": "everything_remember_direct",
+    "baslik": "Everything I Remember · Direct reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1+ / B2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Emir is the most honest person he knows. Read his statement carefully. Read the story and play, step by step."
   }
 ]

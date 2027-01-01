@@ -222,5 +222,197 @@
     "seviye": "CEFR B1+ / B2",
     "kapak": "img/kapak.webp",
     "ozet": "Emir is the most honest person he knows. Read his statement carefully. Read the story and play, step by step."
+  },
+  {
+    "klasor": "before_send_mf",
+    "baslik": "Before You Press Send · Measured reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Burak shares a funny photo of his best friend without asking. Read the story and play, step by step."
+  },
+  {
+    "klasor": "before_send_mf_direct",
+    "baslik": "Before You Press Send · Direct reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Burak shares a funny photo of his best friend without asking. Read the story and play, step by step."
+  },
+  {
+    "klasor": "bird_or_ball_mf_direct",
+    "baslik": "Bird or Ball?",
+    "sinif": "Grade 2",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Duru finds a small orange book with a fox on the cover. Read the story and play, step by step."
+  },
+  {
+    "klasor": "chest_mf_direct",
+    "baslik": "What Was in the Chest?",
+    "sinif": "Grade 2",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Class 2B votes for a show, and Defne finds two votes under the desk. Read the story and play, step by step."
+  },
+  {
+    "klasor": "compass_mf_direct",
+    "baslik": "The Compass That Doesn’t Point North",
+    "sinif": "Grade 3",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Kerem finds an old compass that never points north. Read the story and play, step by step."
+  },
+  {
+    "klasor": "fourth_duckling_mf_direct",
+    "baslik": "Where Is the Fourth Duckling?",
+    "sinif": "Grade 1",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Ela counts the ducklings in the park, but one is missing. Read the story and play, step by step."
+  },
+  {
+    "klasor": "homi_robot_mf",
+    "baslik": "The Robot Whose Skirts Rang Bells · Measured reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Çağan and his home robot Homi learn what Turkish idioms really mean. Read the story and play, step by step."
+  },
+  {
+    "klasor": "homi_robot_mf_direct",
+    "baslik": "The Robot Whose Skirts Rang Bells · Direct reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Çağan and his home robot Homi learn what Turkish idioms really mean. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ivy_building_mf_direct",
+    "baslik": "The Secret of the Ivy Building",
+    "sinif": "Grade 4",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Elif keeps a notebook about the neighbours in the ivy building. Read the story and play, step by step."
+  },
+  {
+    "klasor": "kemal_name_mf_direct",
+    "baslik": "Where Did the Name Kemal Come From?",
+    "sinif": "Grade 1",
+    "seviye": "CEFR A1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Okan does not know the meaning of his second name, so Grandpa tells him the story of Mustafa Kemal. Read the story and play, step by step."
+  },
+  {
+    "klasor": "letters_mf",
+    "baslik": "The Letters Opened Six Years Later · Measured reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "A time capsule opens, and Elif gets a letter with no name on it. Read the story and play, step by step."
+  },
+  {
+    "klasor": "letters_mf_direct",
+    "baslik": "The Letters Opened Six Years Later · Direct reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "A time capsule opens, and Elif gets a letter with no name on it. Read the story and play, step by step."
+  },
+  {
+    "klasor": "missing_sign_mf_direct",
+    "baslik": "On the Trail of the Missing Sign",
+    "sinif": "Grade 4",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Azra follows seven street signs up a hill, finds a gap in the timeline of the National Struggle and looks for the evidence. Read the story and play, step by step."
+  },
+  {
+    "klasor": "names_mf",
+    "baslik": "The Ones Who Rewrote the Names · Measured reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Yusuf loves big words, but a man who has painted twenty-three names for thirty years teaches him what stands behind a good speech. Read the story and play, step by step."
+  },
+  {
+    "klasor": "names_mf_direct",
+    "baslik": "The Ones Who Rewrote the Names · Direct reading",
+    "sinif": "Grade 8",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Yusuf loves big words, but a man who has painted twenty-three names for thirty years teaches him what stands behind a good speech. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ninth_stone_mf",
+    "baslik": "The Ninth Stone · Measured reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Defne learns an old board game from her grandma, and one stone is missing. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ninth_stone_mf_direct",
+    "baslik": "The Ninth Stone · Direct reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Defne learns an old board game from her grandma, and one stone is missing. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ruler_secret_mf",
+    "baslik": "The Secret at the End of the Ruler · Measured reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Four friends find three strange words on a card, and an old notebook leads Selin to a book by Atatürk and to the board. Read the story and play, step by step."
+  },
+  {
+    "klasor": "ruler_secret_mf_direct",
+    "baslik": "The Secret at the End of the Ruler · Direct reading",
+    "sinif": "Grade 5",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Four friends find three strange words on a card, and an old notebook leads Selin to a book by Atatürk and to the board. Read the story and play, step by step."
+  },
+  {
+    "klasor": "unnamed_hero_mf_direct",
+    "baslik": "The Hero Whose Name Was Never Written",
+    "sinif": "Grade 3",
+    "seviye": "CEFR A2",
+    "kapak": "img/kapak.webp",
+    "ozet": "Zeynep looks for a hero that few people know and finds one in her own family. Read the story and play, step by step."
+  },
+  {
+    "klasor": "wheel_notches_mf",
+    "baslik": "The Notches on the Wheel · Measured reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Ceren finds twelve notches on an old cart wheel, and the story of the seventh one helps her make a hard choice on a long walk. Read the story and play, step by step."
+  },
+  {
+    "klasor": "wheel_notches_mf_direct",
+    "baslik": "The Notches on the Wheel · Direct reading",
+    "sinif": "Grade 6",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "Ceren finds twelve notches on an old cart wheel, and the story of the seventh one helps her make a hard choice on a long walk. Read the story and play, step by step."
+  },
+  {
+    "klasor": "wire_mf",
+    "baslik": "Before the Wire Is Cut · Measured reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "A post with two thousand likes says a man from the town was a hero, so three friends test it with four questions and find a truer story. Read the story and play, step by step."
+  },
+  {
+    "klasor": "wire_mf_direct",
+    "baslik": "Before the Wire Is Cut · Direct reading",
+    "sinif": "Grade 7",
+    "seviye": "CEFR B1",
+    "kapak": "img/kapak.webp",
+    "ozet": "A post with two thousand likes says a man from the town was a hero, so three friends test it with four questions and find a truer story. Read the story and play, step by step."
   }
 ]
